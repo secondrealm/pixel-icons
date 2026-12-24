@@ -1,8 +1,8 @@
 {
   "name": "pixel-icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "64 little icons for the World Wide Web.",
+  "description": "128 little icons for the World Wide Web.",
   "type": "module",
   "scripts": {
     "build": "node source/build.mjs && node source/gallery.mjs",

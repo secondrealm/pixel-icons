@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 const dir='./'
 const items=JSON.parse(fs.readFileSync(dir+'icons.json'))
-assert.equal(new Set(items.map(i=>i.id)).size,64)
+assert.equal(new Set(items.map(i=>i.id)).size,128)
 for(const style of ['color','mono']){
  const ids=new Set()
  for(const {id} of items){
@@ -22,5 +22,5 @@ for(const style of ['color','mono']){
    assert.deepEqual([...alpha].sort(),[0,255])
   }
  }
- assert.equal(ids.size,64); console.log(style,ids.size,'unique icons, PNG matches SVG at 1x, 2x and 4x')
+ assert.equal(ids.size,128); console.log(style,ids.size,'unique icons, PNG matches SVG at 1x, 2x and 4x')
 }

@@ -318,5 +318,325 @@
     "name": "Trophy",
     "id": "trophy",
     "group": "Extras"
+  },
+  {
+    "name": "Baseball",
+    "id": "baseball",
+    "group": "Sports"
+  },
+  {
+    "name": "Football",
+    "id": "football",
+    "group": "Sports"
+  },
+  {
+    "name": "Basketball",
+    "id": "basketball",
+    "group": "Sports"
+  },
+  {
+    "name": "Soccer ball",
+    "id": "soccer-ball",
+    "group": "Sports"
+  },
+  {
+    "name": "Baseball glove",
+    "id": "baseball-glove",
+    "group": "Sports"
+  },
+  {
+    "name": "Baseball bat",
+    "id": "baseball-bat",
+    "group": "Sports"
+  },
+  {
+    "name": "Football helmet",
+    "id": "football-helmet",
+    "group": "Sports"
+  },
+  {
+    "name": "Scoreboard",
+    "id": "scoreboard",
+    "group": "Sports"
+  },
+  {
+    "name": "Popcorn",
+    "id": "popcorn",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Clapperboard",
+    "id": "clapperboard",
+    "group": "Entertainment"
+  },
+  {
+    "name": "VHS tape",
+    "id": "vhs-tape",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Vinyl record",
+    "id": "vinyl-record",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Guitar",
+    "id": "guitar",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Microphone",
+    "id": "microphone",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Theater masks",
+    "id": "theater-masks",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Ticket stub",
+    "id": "ticket-stub",
+    "group": "Entertainment"
+  },
+  {
+    "name": "Microscope",
+    "id": "microscope",
+    "group": "Science"
+  },
+  {
+    "name": "Telescope",
+    "id": "telescope",
+    "group": "Science"
+  },
+  {
+    "name": "Atom",
+    "id": "atom",
+    "group": "Science"
+  },
+  {
+    "name": "DNA",
+    "id": "dna",
+    "group": "Science"
+  },
+  {
+    "name": "Test tube",
+    "id": "test-tube",
+    "group": "Science"
+  },
+  {
+    "name": "Magnet",
+    "id": "magnet",
+    "group": "Science"
+  },
+  {
+    "name": "Satellite",
+    "id": "satellite",
+    "group": "Science"
+  },
+  {
+    "name": "Planet",
+    "id": "planet",
+    "group": "Science"
+  },
+  {
+    "name": "Car",
+    "id": "car",
+    "group": "Transport"
+  },
+  {
+    "name": "Airplane",
+    "id": "airplane",
+    "group": "Transport"
+  },
+  {
+    "name": "Train",
+    "id": "train",
+    "group": "Transport"
+  },
+  {
+    "name": "Bicycle",
+    "id": "bicycle",
+    "group": "Transport"
+  },
+  {
+    "name": "Rocket",
+    "id": "rocket",
+    "group": "Transport"
+  },
+  {
+    "name": "Sailboat",
+    "id": "sailboat",
+    "group": "Transport"
+  },
+  {
+    "name": "Subway",
+    "id": "subway",
+    "group": "Transport"
+  },
+  {
+    "name": "Traffic light",
+    "id": "traffic-light",
+    "group": "Transport"
+  },
+  {
+    "name": "Pizza slice",
+    "id": "pizza-slice",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Hamburger",
+    "id": "hamburger",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Hot dog",
+    "id": "hot-dog",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Donut",
+    "id": "donut",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Soda can",
+    "id": "soda-can",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Apple",
+    "id": "apple",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Beer mug",
+    "id": "beer-mug",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Takeout box",
+    "id": "takeout-box",
+    "group": "Food & Drink"
+  },
+  {
+    "name": "Key",
+    "id": "key",
+    "group": "Everyday"
+  },
+  {
+    "name": "Wallet",
+    "id": "wallet",
+    "group": "Everyday"
+  },
+  {
+    "name": "Umbrella",
+    "id": "umbrella",
+    "group": "Everyday"
+  },
+  {
+    "name": "Light switch",
+    "id": "light-switch",
+    "group": "Everyday"
+  },
+  {
+    "name": "Backpack",
+    "id": "backpack",
+    "group": "Everyday"
+  },
+  {
+    "name": "Sunglasses",
+    "id": "sunglasses",
+    "group": "Everyday"
+  },
+  {
+    "name": "Alarm clock",
+    "id": "alarm-clock",
+    "group": "Everyday"
+  },
+  {
+    "name": "Scissors",
+    "id": "scissors",
+    "group": "Everyday"
+  },
+  {
+    "name": "Floppy drive",
+    "id": "floppy-drive",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "Wi-Fi",
+    "id": "wi-fi",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "Ethernet plug",
+    "id": "ethernet-plug",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "Webcam",
+    "id": "webcam",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "USB stick",
+    "id": "usb-stick",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "CD-ROM",
+    "id": "cd-rom",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "Chat bubbles",
+    "id": "chat-bubbles",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "Server rack",
+    "id": "server-rack",
+    "group": "Internet & Tech"
+  },
+  {
+    "name": "Paintbrush",
+    "id": "paintbrush",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Palette",
+    "id": "palette",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Picture frame",
+    "id": "picture-frame",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Museum",
+    "id": "museum",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Sculpture",
+    "id": "sculpture",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Fountain pen",
+    "id": "fountain-pen",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Open book",
+    "id": "open-book",
+    "group": "Arts & Culture"
+  },
+  {
+    "name": "Typewriter",
+    "id": "typewriter",
+    "group": "Arts & Culture"
   }
 ]

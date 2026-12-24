@@ -1,8 +1,12 @@
 # Pixel Icons
 
-64 little icons for the World Wide Web.
+128 little icons for the World Wide Web.
 
-Drawn on a 16 × 16 grid in eight collections. Every icon comes in color and monochrome, with transparent backgrounds and crisp edges.
+Drawn on a 16 × 16 grid in sixteen collections across two volumes. Every icon comes in color and monochrome, with transparent backgrounds and crisp edges.
+
+![Volume 2](pixel-icons-2.png)
+
+[Volume 2 monochrome](pixel-icons-2-mono.png)
 
 ![Pixel Icons color specimen](pixel-icons.png)
 
@@ -35,7 +39,7 @@ npm run build
 npm test
 ```
 
-The build regenerates the artwork, icon index and standalone gallery. Tests check that each style has 64 distinct images and that every PNG matches the corresponding SVG at its export scale. The two specimen sheets are snapshots of the gallery in its `#print` and `#print-mono` views.
+The build regenerates the artwork, icon index and standalone gallery. Tests check that each style has 128 distinct images and that every PNG matches the corresponding SVG at its export scale. The specimen sheets use the gallery views `#print`, `#print-mono`, `#print2` and `#print2-mono`.
 
 ## Credits and licensing
 
