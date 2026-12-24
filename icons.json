@@ -1,0 +1,322 @@
+[
+  {
+    "name": "Home",
+    "id": "home",
+    "group": "Navigation"
+  },
+  {
+    "name": "Search",
+    "id": "search",
+    "group": "Navigation"
+  },
+  {
+    "name": "Pointer",
+    "id": "pointer",
+    "group": "Navigation"
+  },
+  {
+    "name": "Hand",
+    "id": "hand",
+    "group": "Navigation"
+  },
+  {
+    "name": "Back",
+    "id": "back",
+    "group": "Navigation"
+  },
+  {
+    "name": "Forward",
+    "id": "forward",
+    "group": "Navigation"
+  },
+  {
+    "name": "Menu",
+    "id": "menu",
+    "group": "Navigation"
+  },
+  {
+    "name": "Info",
+    "id": "info",
+    "group": "Navigation"
+  },
+  {
+    "name": "Mail",
+    "id": "mail",
+    "group": "Messages"
+  },
+  {
+    "name": "Chat",
+    "id": "chat",
+    "group": "Messages"
+  },
+  {
+    "name": "Open mail",
+    "id": "open-mail",
+    "group": "Messages"
+  },
+  {
+    "name": "Bell",
+    "id": "bell",
+    "group": "Messages"
+  },
+  {
+    "name": "Pager",
+    "id": "pager",
+    "group": "Messages"
+  },
+  {
+    "name": "Phone",
+    "id": "phone",
+    "group": "Messages"
+  },
+  {
+    "name": "Broadcast",
+    "id": "broadcast",
+    "group": "Messages"
+  },
+  {
+    "name": "Robot",
+    "id": "robot",
+    "group": "Messages"
+  },
+  {
+    "name": "Newspaper",
+    "id": "newspaper",
+    "group": "Publishing"
+  },
+  {
+    "name": "Note",
+    "id": "note",
+    "group": "Publishing"
+  },
+  {
+    "name": "Books",
+    "id": "books",
+    "group": "Publishing"
+  },
+  {
+    "name": "Pencil",
+    "id": "pencil",
+    "group": "Publishing"
+  },
+  {
+    "name": "Archive",
+    "id": "archive",
+    "group": "Publishing"
+  },
+  {
+    "name": "Tag",
+    "id": "tag",
+    "group": "Publishing"
+  },
+  {
+    "name": "Type",
+    "id": "type",
+    "group": "Publishing"
+  },
+  {
+    "name": "Bookmark",
+    "id": "bookmark",
+    "group": "Publishing"
+  },
+  {
+    "name": "Norm",
+    "id": "norm",
+    "group": "Computing"
+  },
+  {
+    "name": "Save",
+    "id": "save",
+    "group": "Computing"
+  },
+  {
+    "name": "Folder",
+    "id": "folder",
+    "group": "Computing"
+  },
+  {
+    "name": "Terminal",
+    "id": "terminal",
+    "group": "Computing"
+  },
+  {
+    "name": "Chip",
+    "id": "chip",
+    "group": "Computing"
+  },
+  {
+    "name": "Keyboard",
+    "id": "keyboard",
+    "group": "Computing"
+  },
+  {
+    "name": "Mouse",
+    "id": "mouse",
+    "group": "Computing"
+  },
+  {
+    "name": "Printer",
+    "id": "printer",
+    "group": "Computing"
+  },
+  {
+    "name": "Globe",
+    "id": "globe",
+    "group": "Internet"
+  },
+  {
+    "name": "Browser",
+    "id": "browser",
+    "group": "Internet"
+  },
+  {
+    "name": "RSS",
+    "id": "rss",
+    "group": "Internet"
+  },
+  {
+    "name": "Download",
+    "id": "download",
+    "group": "Internet"
+  },
+  {
+    "name": "Upload",
+    "id": "upload",
+    "group": "Internet"
+  },
+  {
+    "name": "Link",
+    "id": "link",
+    "group": "Internet"
+  },
+  {
+    "name": "Lock",
+    "id": "lock",
+    "group": "Internet"
+  },
+  {
+    "name": "Cloud",
+    "id": "cloud",
+    "group": "Internet"
+  },
+  {
+    "name": "TV",
+    "id": "tv",
+    "group": "Media"
+  },
+  {
+    "name": "Camera",
+    "id": "camera",
+    "group": "Media"
+  },
+  {
+    "name": "Headphones",
+    "id": "headphones",
+    "group": "Media"
+  },
+  {
+    "name": "Cassette",
+    "id": "cassette",
+    "group": "Media"
+  },
+  {
+    "name": "Radio",
+    "id": "radio",
+    "group": "Media"
+  },
+  {
+    "name": "Gamepad",
+    "id": "gamepad",
+    "group": "Media"
+  },
+  {
+    "name": "Film",
+    "id": "film",
+    "group": "Media"
+  },
+  {
+    "name": "Play",
+    "id": "play",
+    "group": "Media"
+  },
+  {
+    "name": "Clock",
+    "id": "clock",
+    "group": "Utilities"
+  },
+  {
+    "name": "Calendar",
+    "id": "calendar",
+    "group": "Utilities"
+  },
+  {
+    "name": "Calculator",
+    "id": "calculator",
+    "group": "Utilities"
+  },
+  {
+    "name": "Settings",
+    "id": "settings",
+    "group": "Utilities"
+  },
+  {
+    "name": "Trash",
+    "id": "trash",
+    "group": "Utilities"
+  },
+  {
+    "name": "Battery",
+    "id": "battery",
+    "group": "Utilities"
+  },
+  {
+    "name": "Idea",
+    "id": "idea",
+    "group": "Utilities"
+  },
+  {
+    "name": "Wrench",
+    "id": "wrench",
+    "group": "Utilities"
+  },
+  {
+    "name": "Coffee",
+    "id": "coffee",
+    "group": "Extras"
+  },
+  {
+    "name": "Heart",
+    "id": "heart",
+    "group": "Extras"
+  },
+  {
+    "name": "Star",
+    "id": "star",
+    "group": "Extras"
+  },
+  {
+    "name": "Sun",
+    "id": "sun",
+    "group": "Extras"
+  },
+  {
+    "name": "Storm",
+    "id": "storm",
+    "group": "Extras"
+  },
+  {
+    "name": "Moon",
+    "id": "moon",
+    "group": "Extras"
+  },
+  {
+    "name": "Plant",
+    "id": "plant",
+    "group": "Extras"
+  },
+  {
+    "name": "Trophy",
+    "id": "trophy",
+    "group": "Extras"
+  }
+]

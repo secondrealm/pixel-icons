@@ -1,0 +1,12 @@
+{
+  "name": "pixel-icons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "64 little icons for the World Wide Web.",
+  "type": "module",
+  "scripts": {
+    "build": "node source/build.mjs && node source/gallery.mjs",
+    "test": "node source/verify.mjs"
+  },
+  "devDependencies": { "sharp": "0.34.5" }
+}
