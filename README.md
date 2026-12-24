@@ -39,4 +39,18 @@ The build regenerates the artwork, icon index and standalone gallery. Tests chec
 
 ## Credits and licensing
 
-Originally designed for The Help Menu. The gallery uses Help Menu Ink Black under the [SIL Open Font License](fonts/HelpMenuInk-OFL.txt). That license applies to the font only. No public license has been selected for the icons.
+Originally designed for The Help Menu by Eric Rhodes (Second Realm).
+
+| Component | License |
+| --- | --- |
+| Icons in all formats | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| Code and gallery software | [MIT](LICENSES/MIT.txt) |
+| Help Menu Ink Black | [SIL OFL 1.1](fonts/HelpMenuInk-OFL.txt) |
+
+Copy this credit for unmodified icons. If you adapt them, add a short description of your changes.
+
+```markdown
+[Pixel Icons](https://github.com/secondrealm/pixel-icons) © 2026 Eric Rhodes (Second Realm), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+```
+
+See [licensing details](LICENSE.md) for the scope of each license.

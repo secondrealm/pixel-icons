@@ -33,12 +33,14 @@ body.print nav:before{content:'64 ICONS   ·   8 COLLECTIONS   ·   16 × 16 PIX
 body.print nav>*{display:none}
 @media(max-width:970px){section{grid-template-columns:repeat(8,1fr)}h2{grid-column:1/-1;flex-direction:row;align-items:center;padding:10px;background:#efeadd}section button{font-size:11px}h1{font-size:7vw}p{font-size:2.3vw}.logo svg{width:10vw;height:10vw}}
 @media(max-width:760px){body{padding:12px;font-size:11px}header span:nth-child(2),nav span,footer span:last-child{display:none}section{grid-template-columns:repeat(4,1fr)}section button{height:90px;border-bottom:1px dotted #bbb}section svg{width:40px;height:40px}nav{flex-wrap:wrap;gap:6px}.logo{gap:8px}h1{font-size:8vw}p{font-size:3vw}}
+.credits{margin:18px auto;text-align:center;font:15px/1.6 Georgia,serif}.credits a{color:inherit}.print .credits{display:none}
 </style></head>
 <body><header><span>16 × 16</span><span>Icon specimen</span><span>Volume 01</span></header>
 <div class="logo">${fs.readFileSync(dir+'/color/svg/norm.svg','utf8')}<div><h1>Pixel Icons</h1><p>64 little icons for the World Wide Web.</p></div></div>
 <nav><div><button id="color" aria-pressed="true">Color</button> <button id="mono" aria-pressed="false">Mono</button></div><span>Click an icon to save it</span><select aria-label="Download format"><option value="svg">SVG</option><option value="16">16 px PNG</option><option value="32">32 px PNG</option><option value="64">64 px PNG</option></select></nav>
 ${groups.map((g,i)=>'<section><h2><small>0'+(i+1)+'</small>'+g+'</h2>'+icons.filter(t=>t.group===g).map(tile).join('')+'</section>').join('')}
 <footer><span>Pixel Icons · v0.1</span><span>Color + Monochrome</span><span>secondrealm/pixel-icons</span></footer>
+<div class="credits"><a href="https://github.com/secondrealm/pixel-icons">Pixel Icons</a> © 2026 Eric Rhodes (Second Realm) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Credit the artist and indicate changes. Code under MIT. Font under SIL OFL 1.1.</div>
 <script>
 const body=document.body
 if(location.hash.startsWith('#print'))body.classList.add('print')
@@ -60,5 +62,6 @@ for(const btn of document.querySelectorAll('section button'))btn.onclick=()=>{
 }
 </script></body></html>`
 const license=fs.readFileSync('fonts/HelpMenuInk-OFL.txt','utf8')
-const full=html.replace('</head>','<!-- Help Menu Ink Black font license\n'+license.replaceAll('--','—')+'--></head>')
+const mit=fs.readFileSync('LICENSES/MIT.txt','utf8')
+const full=html.replace('</head>','<!-- Gallery software\n'+mit+'\nHelp Menu Ink Black font license\n'+license.replaceAll('--','—')+'--></head>')
 fs.writeFileSync(dir+'/index.html',full)
