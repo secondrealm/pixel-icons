@@ -1,6 +1,6 @@
 .edEntry,.edTitle,.edName,.edCanvasMenu,.edFoot,.edBottom,.edColor,.edTitle strong,.edOutput label,.edTransforms,#edRecent{display:flex;align-items:center;gap:10px}
 .edEntry{justify-content:center;margin:-6px 0 19px}
-.edEntry button,#editIcon,#studio button,#studio select,#studio input{min-height:36px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);padding:6px 10px;background:var(--paper);color:var(--ink)}
+.edEntry button,#editIcon,#studio button,#studio select,#studio input{min-height:36px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);padding:6px 10px;background-color:var(--paper);color:var(--ink)}
 #createIcon,#editIcon,#edKeep,#studio button[aria-pressed=true],#myIcons[aria-pressed=true]{background:var(--blue)}
 #editIcon{width:100%;margin:0 0 16px}
 #studio button:hover,.edEntry button:hover,#editIcon:hover,#studio #edKeep:hover{background:var(--gold)}
@@ -49,7 +49,7 @@
 .edPreviews{display:flex;justify-content:space-between;text-align:center;font-size:11px}
 .edPreviews .checker{width:76px;height:76px;border:1px solid;display:grid;place-items:center;margin-bottom:3px}
 .edOutput label{justify-content:space-between}
-#edSize{width:66%}
+#studio #edSize{width:66%;padding-right:34px}
 .edActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;font-size:13px}
 #edCode,#edList{grid-column:1/-1}
 #edMessage,#edState,.edBottom{font-size:12px}

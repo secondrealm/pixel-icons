@@ -16,10 +16,16 @@ header,footer{border-top:6px double;border-bottom:1px solid;text-transform:upper
 h1{font:normal 76px/.97 Georgia;margin:0;word-spacing:2px}
 .brand p{font:bold italic 21px/1.15 Georgia,serif;text-align:center;margin:3px 0 0}
 .tools{position:sticky;top:0;z-index:4;background:var(--blue);border-block:2px solid;padding:10px;gap:10px}
-.search,.tools select,.mode,dialog select,.downloads button,.module{border:1.5px solid var(--ink);box-shadow:2px 2px var(--ink);background:var(--paper);height:40px}
+.search,.tools select,.mode,dialog select,.downloads button,.module{border:1.5px solid var(--ink);box-shadow:2px 2px var(--ink);background-color:var(--paper);height:40px}
 .search{background:white;flex:1;gap:9px;padding:0 10px}
 input{border:0;background:white;width:100%;height:100%;font-weight:400;font-size:16px}
-select{padding:0 9px}
+select{
+ -webkit-appearance:none;appearance:none;padding:0 34px 0 12px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%23101010' d='M0 0h2v1h1v1h1v1h2V2h1V1h1V0h2v2H9v1H8v1H7v1H6v1H4V5H3V4H2V3H1V2H0z'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;
+}
+.night select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%23fff9e8' d='M0 0h2v1h1v1h1v1h2V2h1V1h1V0h2v2H9v1H8v1H7v1H6v1H4V5H3V4H2V3H1V2H0z'/%3E%3C/svg%3E")}
+@media(forced-colors:active){select,.night select{appearance:auto;background-image:none}}
 .mode button{height:100%;padding:0 14px}
 .mode button[aria-pressed=true]{background:var(--ink);color:white}
 button{gap:8px;justify-content:center}
@@ -191,7 +197,7 @@ input[type=color]{width:40px;height:34px;cursor:pointer;padding:1px;border:1px s
  .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
  .tools .mode{grid-column:1/-1;grid-row:3;height:32px}
  .tools .mode button{flex:1}
- .tools select{padding-inline:4px;font-size:13px}
+ .tools select{padding-inline:8px 28px;font-size:13px}
  .tiles button{scroll-margin-top:160px}
  .family h2{font-size:25px;gap:8px}
  .collections{justify-content:center;width:100%;grid-column:1/-1}
@@ -209,8 +215,7 @@ input[type=color]{width:40px;height:34px;cursor:pointer;padding:1px;border:1px s
 @media(max-width:740px),(min-width:1041px) and (max-width:1160px){
  .picker select{appearance:none;color:transparent;font-size:16px}
  .picker option{color:var(--ink)}
- .picker span{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;padding:0 18px 0 6px;font-size:12px;line-height:1.12;overflow-wrap:anywhere}
- .picker span:after{content:"";position:absolute;right:8px;top:40%;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:5px;height:5px}
+ .picker span{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;padding:0 28px 0 9px;font-size:12px;line-height:1.12;overflow-wrap:anywhere}
  .picker select:disabled+span{opacity:.7}
 }
 @media(max-width:350px){.picker span{font-size:11px}}
@@ -219,7 +224,7 @@ input[type=color]{width:40px;height:34px;cursor:pointer;padding:1px;border:1px s
 .displayTools,.switches,.displayTools label,#activeList,#stepper,#newList,#lists>div{display:flex;align-items:center}
 .displayTools,#activeList{gap:18px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13px}
 .displayTools label{gap:8px;min-width:0}
-.displayTools select,.switches,#newList input,#newList button{background:var(--paper);border:1px solid var(--ink);box-shadow:2px 2px var(--ink)}
+.displayTools select,.switches,#newList input,#newList button{background-color:var(--paper);border:1px solid var(--ink);box-shadow:2px 2px var(--ink)}
 .displayTools select,.switches button,.displayTools>button{height:34px}
 .switches button{width:40px}
 .switches button+button{border-left:1px solid}
@@ -270,7 +275,7 @@ input[type=color]{width:40px;height:34px;cursor:pointer;padding:1px;border:1px s
 @media(max-width:760px){
  .displayTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 9px}
  .displayTools label{display:grid;gap:2px;font-size:11px}
- .displayTools select{width:100%;padding:0 2px;font-size:12px}
+ .displayTools select{width:100%;padding:0 25px 0 7px;background-position:right 8px center;font-size:12px}
  .switches{align-self:end}
  .switches button{flex:1;min-width:0}
  #library{margin:0}
