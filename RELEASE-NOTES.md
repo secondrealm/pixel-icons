@@ -1,6 +1,6 @@
 # Pixel Icons v3.0.0
 
-Pixel Icons now includes **1,100 designs**, a searchable offline gallery and a 16 × 16 editor. Start with a blank canvas or open a copy of any icon. Your original library stays intact.
+Pixel Icons now has **1,100 icons, including a complete 52-card deck**. Browse the gallery offline or draw your own icons in the 16 × 16 editor. Start with a blank canvas or open a copy of any icon. Your original library stays intact.
 
 ## What’s new since Volume 2
 
@@ -8,7 +8,7 @@ Pixel Icons now includes **1,100 designs**, a searchable offline gallery and a 1
 - Save favorites and named collections, share links to individual icons and export a selection as a ZIP.
 - Draw with seven tools, undo and redo, rotate, flip and check your work at actual size. My Icons autosaves personal designs in your browser.
 - Choose Color, Mono or Invert. Export SVG or PNG at six sizes, or render SVG directly with the standalone JavaScript module.
-- Explore the full deck of playing cards, the new Social & Platforms section and six web browsers. The total counts 1,047 primary icons, the heart suit and 52 cards once each.
+- Explore the new Social & Platforms section and six web browsers.
 
 ## Upgrading from 128 icons
 
@@ -22,12 +22,12 @@ Pixel Icons now includes **1,100 designs**, a searchable offline gallery and a 1
 | File | Contents |
 | --- | --- |
 | `pixel-icons-v3.0.0.zip` | Complete project including gallery, editor, module, assets, source, documentation and licenses |
-| `pixel-icons-assets-v3.0.0.zip` | All 1,100 designs in color and mono as SVG and PNG at 16, 32 and 64 pixels, including individual cards |
+| `pixel-icons-assets-v3.0.0.zip` | All 1,100 designs in color and mono as SVG and PNG at 16, 32 and 64 pixels |
 | `pixel-icons-v3.0.0.html` | Self-contained gallery and editor. Download and open in a browser |
 | `pixel-icons.mjs` | Standalone browser and Node.js module with no runtime dependencies |
 | `SHA256SUMS.txt` | Checksums for the four downloads |
 
-If you use GitHub’s automatic source archive, open `index.html`. The gallery and module include the full deck. For pre-rendered card files choose the assets ZIP.
+If you use GitHub’s automatic source archive, open `index.html`. For individual playing card files, download the assets ZIP.
 
 Collections and personal icons are stored in the browser for the current origin. Export your designs before clearing site storage or moving to another device. Clipboard features depend on browser support and permissions.
 

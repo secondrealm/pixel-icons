@@ -12,7 +12,7 @@
 
 [Download the current offline gallery and editor](https://pixelicons.art/pixel-icons.html) and open the HTML file in your browser. No installation, account or build step is required.
 
-- **Designers** can [download all 1,100 icons](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-assets-v3.0.0.zip) in color and mono, including all 52 playing cards. The ZIP includes SVG and PNG files at 16, 32 and 64 pixels.
+- **Designers** can [download all 1,100 icons](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-assets-v3.0.0.zip), including a complete 52-card deck. The ZIP includes color and mono SVGs and PNGs at 16, 32 and 64 pixels.
 - **Developers** can [download the JavaScript module](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons.mjs) or [get the complete v3.0.0 project](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-v3.0.0.zip).
 - **Attribution** · Artwork by Eric Rhodes (Second Realm) under CC BY 4.0. Credit the artist and indicate changes. Code is available under MIT. [License details](LICENSE.md)
 
@@ -78,7 +78,7 @@ The default size is 16. Multiples of 16 preserve sharp edges. Icons are decorati
 
 ## Use individual files
 
-The 52 individual cards are rendered on demand by the gallery and module and are also bundled in the assets ZIP. For other designs, copy only the assets you need from `color/` or `mono/`. Both contain `svg/`, `png-16/`, `png-32/` and `png-64/`.
+For individual playing card files, download the assets ZIP. For other icons, copy the files you need from `color/` or `mono/`. Both contain `svg/`, `png-16/`, `png-32/` and `png-64/`.
 
 ```html
 <a href="/notes"><img src="color/svg/note.svg" width="32" height="32" alt=""> Notes</a>
@@ -102,11 +102,16 @@ The build generates the files, icon index, standalone module, gallery and specim
 
 ## Playing cards
 
-In Games & Sports, choose Cards & casino, then Playing cards. Choose a suit and rank for an individual card, or download all 52 as SVGs and PNGs in the selected size and mode. The deck has no jokers. Search by names like “queen of hearts” or “ace of spades”.
+Search for “queen of hearts” or “ace of spades”, or go to **Games & Sports → Cards & casino → Playing cards** to download the whole deck.
+
+<details>
+<summary>JavaScript names for cards and suits</summary>
 
 Use `suit-spades`, `suit-hearts`, `suit-diamonds` and `suit-clubs` for the standalone symbols. The original `spade`, `diamond-suit` and `club` identifiers and static paths remain available. The red reaction heart is still `heart`.
 
-The module exposes 1,047 primary names in `pixelNames`. The separate `pixelVariants` list includes the suit heart and 52 cards, such as `pixelIcon('card-q-hearts')` and `pixelIcon('card-10-clubs')`. The card index is in [cards.json](cards.json).
+Use `pixelVariants` alongside `pixelNames` to list the full collection. Try `pixelIcon('card-q-hearts')` and `pixelIcon('card-10-clubs')`. The card index is in [cards.json](cards.json).
+
+</details>
 
 ## Credit
 
