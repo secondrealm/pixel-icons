@@ -2,7 +2,7 @@
 
 **1,100 little icons for the World Wide Web.** Browse the collection, draw your own on a 16 × 16 grid and export exactly what you need. Everything runs in your browser, even offline.
 
-[![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase.png)](https://pixelicons.art/)
+[![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase-5a304411.png)](https://pixelicons.art/)
 
 [Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Playing cards](cards.json) · [Licensing](LICENSE.md)
 
@@ -20,7 +20,7 @@ Download and unzip the project, then open **index.html** in a browser. No instal
 
 ## Gallery
 
-![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery.png)
+![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery-a2302ba9.png)
 
 Browse 17 categories and 81 subcategories. Choosing a category unlocks its subcategories. Related filters reuse one entry per icon. For example, Ghost is filed under Halloween and also appears in Fantasy.
 
@@ -36,7 +36,7 @@ Press / to search, use the arrow keys to browse, Enter to inspect and Escape to 
 
 ## Pixel Editor
 
-![The PC icon open in the editor with tools, palette and live previews](previews/editor.png)
+![The PC icon open in the editor with tools, palette and live previews](previews/editor-6a06f6d2.png)
 
 Choose **Create an icon** or **Edit this icon**. The editor starts with a transparent 16×16 canvas or a copy of the original color artwork. The first edit creates a personal design in My Icons. Changes are saved in this browser as you go. Save returns to My Icons, and Duplicate starts another copy. Personal designs and collections stay on this device and origin. Export before clearing browser storage or changing devices.
 
