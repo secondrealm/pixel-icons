@@ -26,6 +26,18 @@ All 1,100 icons are listed in `icons.json` and `pixelNames`. See the [upgrade no
 | Save a set | **Select** → **Save to collection** or **Review ZIP** |
 | Use icons in a project | Copy an SVG or PNG, or import [pixel-icons.mjs](pixel-icons.mjs) |
 
+## Use with an agent
+
+Copy this prompt into your coding agent. For a specific icon, open it in the [gallery](https://pixelicons.art/), choose a size and color mode, then select **Use with an agent**.
+
+```text
+Add Pixel Icons to my project. Use https://github.com/secondrealm/pixel-icons and check AGENTS.md there for integration guidance if available.
+
+Check how the project handles icons. Reuse or download https://pixelicons.art/pixel-icons.mjs and render inline SVGs with pixelIcon(). Show me one example using the 32 px PC icon. Ask before replacing existing icons.
+
+Preserve accessible names and check light and dark themes. Credit Pixel Icons by Eric Rhodes (Second Realm) at https://pixelicons.art/ under https://creativecommons.org/licenses/by/4.0/ and note any changes. Tell me where you added the credit.
+```
+
 ## Gallery
 
 ![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery-4f4b8aeb.png)

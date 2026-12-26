@@ -12,6 +12,7 @@ const count=items.length
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icon=(id,size=16)=>pixelIcon(id,{size})
 const mark=icon('pc',96)
+const agentPrompt=read('README.md').split('## Use with an agent')[1].split('```text')[1].split('```')[0].trim()
 const logo=read('color/svg/pc.svg')
 const part=(id,style)=>read(style+'/svg/'+id+'.svg')
 const keywords=JSON.parse(read('source/keywords.json'))
@@ -74,7 +75,7 @@ export const galleryMarkup=(bottom)=>`<div id="browse">
 <button id="favorites" aria-pressed="false">${icon('heart')} Favorites <span id="favCount">0</span></button>
 <button id="recent" aria-pressed="false">${icon('clock')} Recently added</button></div>
 <button id="select" aria-pressed="false">${icon('checkbox-checked')} Select</button>
-<button id="sheet">${icon('picture-frame')}Specimen sheet</button><button id="guide">${icon('terminal')}Use in code</button></div>
+<button id="sheet">${icon('picture-frame')}Specimen sheet</button><button id="guide">${icon('terminal')}Use in code</button><button id="useAI" aria-haspopup="dialog">${icon('robot')}Use with an agent</button></div>
 <div id="selection" hidden><span aria-live="polite" id="selectedCount"></span><button id="addAll">Select visible</button><button id="clear">Clear</button><button id="saveSelection">Save to collection</button><button id="review">${icon('zip')} Review ZIP</button><button id="done">Done</button></div>
 <main><div class="tiles" id="sorted" hidden></div>${tiles}<div class="family" data-category="My Icons" hidden><h2>My Icons<span></span></h2><section data-section="Your designs"><h3>Your designs<span></span></h3><div class="tiles"></div></section></div><div id="empty" hidden>No matching icons. Try another name or reset the filters.</div></main>
 <div id="shortcuts"><kbd>/</kbd> Search &nbsp; <kbd>← ↑ ↓ →</kbd> Browse &nbsp; <kbd>Enter</kbd> Open or select &nbsp; <kbd>F</kbd> Favorite &nbsp; <kbd>Esc</kbd> Close</div>
@@ -96,6 +97,7 @@ ${bottom}
 <input type="color" id="paper" aria-label="Custom background" value="#46bafb" hidden></div>
 <div class="settings" id="inking" hidden><label for="ink">Ink</label><button id="inkReset">Reset</button><span id="hex"></span><input type="color" id="ink" aria-label="Ink color" value="#101010"></div>
 <div class="hint">Background is preview only. Files stay transparent.</div>
+<button id="iconAI" class="module" aria-haspopup="dialog">${icon('robot')} Use with an agent</button>
 <div class="downloads"><button id="svg">${icon('download')} SVG</button><button id="png">${icon('download')} PNG</button><button id="copyPng">Copy PNG</button><button id="copyLink">Copy link</button><button id="raw">Copy SVG</button><button id="uri">Copy URI</button></div>
 <button id="bundle" class="module" hidden>${icon('zip')} Download ZIP</button>
 </div>
@@ -106,6 +108,15 @@ ${bottom}
 <button class="module">${icon('save')} Download pixel-icons.mjs</button></div>
 <p class="fine">Credit Eric Rhodes (Second Realm) under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <button id="credit">Copy credit</button></p>
 <div role="status"></div>
+</div></dialog>
+<dialog id="agent" aria-labelledby="agentTitle">
+<div class="bar"><span id="agentTitle">${icon('robot',24)} Use with an agent</span><button id="closeAI" aria-label="Close prompt">${icon('close')}</button></div>
+<div class="panel">
+<div id="agentChoice" hidden><span></span><strong></strong></div>
+<p>Copy this prompt into your coding agent. Edit the text here if you like.</p>
+<textarea id="agentText" aria-label="Prompt for your coding agent" spellcheck="false">${escape(agentPrompt)}</textarea>
+<button class="module" id="copyAI" autofocus>${icon('copy')} Copy prompt</button>
+<div aria-live="polite" id="agentStatus"></div>
 </div></dialog>
 <dialog id="folders" aria-labelledby="folderTitle">
 <div class="bar"><span id="folderTitle">Collections</span><button id="closeFolders" aria-label="Close collections">${icon('close')}</button></div>

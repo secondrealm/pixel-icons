@@ -205,7 +205,7 @@ function update(){
  $('[role=status]').textContent=''
  persist()
  const single=!review&&!$('#detail').hidden
- $('#stepper').hidden=$('#related').hidden=$('#editIcon').hidden=!single
+ $('#iconAI').hidden=$('#stepper').hidden=$('#related').hidden=$('#editIcon').hidden=!single
  $('#editIcon span').textContent=mine.has(id)?'Edit my icon':'Edit this icon'
  $('#copyLink').hidden=mine.has(id)
  if(mine.has(id))$('#sample').textContent=standaloneCode(markup())
@@ -246,6 +246,47 @@ function openPanel(tile,collection=false,fromURL=false){
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
+const agent=$('#agent'),agentText=$('#agentText'),agentStatus=$('#agentStatus')
+function showPrompt(single){
+ const choice=$('#agentChoice')
+ choice.hidden=!single
+ let prompt=agentText.defaultValue
+ if(single){
+  const id=current.dataset.id,{n,ink}=options()
+  const variant=mode==='invert'?'Inverted':mode==='color'?'Color':ink==='#101010'?'Mono':'Mono '+ink
+  $('#agentChoice span').replaceChildren(graphic(32))
+  $('#agentChoice span').style.background=mode==='invert'?'#222':'#fffdf6'
+  $('#agentChoice strong').textContent=info.get(id).name+' · '+n+' px · '+variant
+  if(mine.has(id)){
+   prompt='Use this personal '+n+' px SVG in my project. Save it locally and preserve its colors, transparency and pixel edges. Ask before replacing existing icons. Check accessibility and contrast. This is a custom design, not a public library ID.\n\n'+markup()
+  }else{
+   const args={size:n}
+   if(mode==='invert')args.invert=true
+   else if(mode==='mono'&&ink!=='#101010')args.color=ink
+   else if(mode==='mono')args.mono=true
+   const example="pixelIcon('"+id+"', "+JSON.stringify(args)+")"
+   prompt=prompt.replace('Show me one example using the 32 px PC icon.', 'Use this exact icon and keep its background transparent: '+example+'.')
+  }
+ }
+ agentText.value=prompt
+ agentStatus.textContent=''
+ agent.showModal()
+ agent.scrollTop=agentText.scrollTop=0
+}
+$('#useAI').onclick=()=>showPrompt(false)
+$('#iconAI').onclick=()=>showPrompt(true)
+$('#closeAI').onclick=()=>agent.close()
+$('#copyAI').onclick=async()=>{
+ try{await navigator.clipboard.writeText(agentText.value)}
+ catch{
+  agentText.focus()
+  agentText.select()
+  try{if(!document.execCommand('copy'))throw Error()}
+  catch{agentStatus.textContent='Prompt selected. Use your device’s Copy command.';return}
+ }
+ agentStatus.textContent='Prompt copied!'
+}
+agentText.oninput=()=>{agentStatus.textContent=''}
 $('#guide').onclick=()=>openPanel()
 $('#dismiss').onclick=()=>dialog.close()
 dialog.onclose=()=>{
@@ -293,7 +334,7 @@ function downloadFile(href){
  a.click()
 }
 $('#sheet').onclick=()=>downloadFile('/specimen.svg')
-$('button.module:not(#bundle)').onclick=()=>downloadFile('/pixel-icons.mjs')
+$('#codeBlock button.module').onclick=()=>downloadFile('/pixel-icons.mjs')
 function markup(tile=current,prefs=options()){
  return new XMLSerializer().serializeToString(graphic(prefs.n,tile,prefs))
 }
@@ -357,7 +398,7 @@ $('#credit').onclick=()=>copy(credit+(mode==='invert'?' · Inverted':'')+(option
 
 document.addEventListener('keydown',event=>{
  if(offline&&$('#offlineGallery').hidden)return
- if(!studio.hidden||folders.open||dialog.open||event.altKey||event.metaKey||event.ctrlKey||event.isComposing)return
+ if(!studio.hidden||folders.open||agent.open||dialog.open||event.altKey||event.metaKey||event.ctrlKey||event.isComposing)return
  const key=event.key,target=event.target
  if(key==='Escape'){
   if(selecting){selecting=false;syncSelection()}
