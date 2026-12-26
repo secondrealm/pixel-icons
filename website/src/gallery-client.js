@@ -10,19 +10,7 @@ const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
 const records=JSON.parse($('#records').textContent)
 const canonicalId=id=>Object.hasOwn(legacyIds,id)?legacyIds[id]:id
-const {cards,legacyIds}=JSON.parse($('#deckData').textContent)
-const cardById=new Map(cards.map(c=>[c.id,c]))
-const rack=$('[data-id="playing-cards"]').closest('.tiles')
-const deckEntry=records.find(t=>t.id==='playing-cards')
-for(const card of cards){
- const b=document.createElement('button')
- b.dataset.id=card.id
- b.setAttribute("aria-haspopup","dialog")
- b.innerHTML='<span class="art">'+card.color+card.mono+'</span>'
- b.append(card.name)
- rack.append(b)
- records.push({...deckEntry,id:card.id,name:card.name,added:card.added,card:true,words:normalizeSearch(card.name+' '+card.id+' playing cards deck casino poker '+(card.rank==='Joker'?' 🃏 jester wild card':''))})
-}
+const legacyIds=JSON.parse($('#legacyIds').textContent)
 const buttons=new Map(all('.tiles button[data-id]').map(b=>[b.dataset.id,b]))
 const tiles=records.map(t=>buttons.get(t.id))
 const byId=new Map(tiles.map(tile=>[tile.dataset.id,tile]))
@@ -544,9 +532,8 @@ function renderNavigation(){
  const candidates=records.filter(a=>a!==t&&(a.section===t.section||a.related.includes(t.section)||t.related.includes(a.section)))
  const words=t.name.toLowerCase().split(' ')
  function score(a){
-  return (a.section===t.section?5:0)+(a.card===t.card?3:0)+
-   a.name.toLowerCase().split(' ').filter(w=>words.includes(w)).length*8+
-   (t.card&&a.card&&cardById.get(t.id).rank===cardById.get(a.id).rank?12:0)
+  return (a.section===t.section?5:0)+
+   a.name.toLowerCase().split(' ').filter(w=>words.includes(w)).length*8
  }
  const neighbors=candidates.sort((a,b)=>score(b)-score(a)||Math.abs(a.added-t.added)-Math.abs(b.added-t.added)).slice(0,4)
  $('#related').hidden=!neighbors.length

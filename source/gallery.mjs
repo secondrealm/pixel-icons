@@ -3,12 +3,12 @@ import {icons as drawings,colors} from './draw.mjs'
 import {platforms} from './platforms.mjs'
 import {deck,legacyIds} from './cards.mjs'
 import fs from 'node:fs'
-import {pixelIcon, pixelNames, pixelVariants} from '../pixel-icons.mjs'
+import {pixelIcon, pixelNames} from '../pixel-icons.mjs'
 import {normalizeSearch,matchesSearch} from './aliases.mjs'
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const items=JSON.parse(read('icons.json'))
 const groups=[...new Set(items.map(i=>i.category))]
-const count=items.length+deck.length
+const count=items.length
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icon=(id,size=16)=>pixelIcon(id,{size})
 const mark=icon('pc',96)
@@ -39,17 +39,16 @@ let rows=''
 for(const [label,parent] of sections){
  const name=parent+'  /  '+label
  const list=items.filter(t=>t.section===label)
- if(label===items.find(t=>t.id==="playing-cards").section)list.push(...deck)
  const h=46+Math.ceil(list.length/cols)*86
  rows+=`<path d="M32 ${y}H1936" stroke="#111" stroke-width="2"/><text x="36" y="${y+28}" font-family="Georgia,serif" font-size="24" font-weight="bold">${escape(name)}</text>`
  list.forEach((t,j)=>{
   const cx=84+120*(j%cols),top=y+44+86*Math.floor(j/cols)
-  rows+=`<g transform="translate(${cx-24} ${top}) scale(3)" shape-rendering="crispEdges">${(t.rank?pixelIcon(t.id):part(t.id,'color')).replace(/^<svg[^>]*>/,'').slice(0,-6)}</g><text x="${cx}" y="${top+66}" text-anchor="middle" font-size="${t.name.length>13?12:14}">${escape(t.name)}</text>`
+  rows+=`<g transform="translate(${cx-24} ${top}) scale(3)" shape-rendering="crispEdges">${part(t.id,'color').replace(/^<svg[^>]*>/,'').slice(0,-6)}</g><text x="${cx}" y="${top+66}" text-anchor="middle" font-size="${t.name.length>13?12:14}">${escape(t.name)}</text>`
  })
  y+=h
 }
 export const sheet=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y+70}" viewBox="0 0 ${W} ${y+70}" font-family="Arial,sans-serif" fill="#111"><rect width="100%" height="100%" fill="#fffdf6"/><path d="M32 22H1936M32 28H1936M32 ${y}H1936M32 ${y+6}H1936" stroke="#111" stroke-width="3"/><g transform="translate(36 46) scale(6)" shape-rendering="crispEdges">${logo.slice(logo.indexOf('>')+1,-6)}</g><text x="158" y="116" font-family="Georgia,serif" font-size="78" font-weight="bold">Pixel Icons</text><text x="1934" y="105" font-size="28" text-anchor="end" font-family="monospace">V3.0  ·  ${count.toLocaleString('en-US')} ICONS  ·  ${groups.length} CATEGORIES  ·  16 × 16</text>${rows}<text x="32" y="${y+46}" font-size="20">Pixel Icons © 2026 Eric Rhodes (Second Realm)   ·   github.com/secondrealm/pixel-icons   ·   https://creativecommons.org/licenses/by/4.0/</text></svg>`
-if(new Set([...pixelNames,...pixelVariants]).size!==count)throw Error('Stale module')
+if(new Set(pixelNames).size!==count)throw Error('Stale module')
 const mode=`<div class="mode" role="group" aria-label="Appearance"><button data-mode="color" aria-pressed="true">Color</button><button data-mode="mono" aria-pressed="false">Mono</button><button data-mode="invert" title="Invert monochrome" aria-pressed="false">Invert</button></div>`
 export const galleryCss=`:root{--heart:url('data:image/svg+xml,${encodeURIComponent(part("heart","color"))}');--box:url('data:image/svg+xml,${encodeURIComponent(part("checkbox","color"))}');--check:url('data:image/svg+xml,${encodeURIComponent(part("checkbox-checked","color"))}')}
 ${read('source/gallery.css')}${read('source/editor.css')}`
@@ -115,6 +114,6 @@ ${bottom}
 <form id="newList"><input id="listName" aria-label="Collection name" placeholder="Collection name" required maxlength="48"><button>Create</button></form>
 <div id="lists"></div><p id="listNotice" aria-live="polite"></p>
 </div></dialog>
-<script type="application/json" id="deckData">${JSON.stringify({legacyIds,cards:deck.map(c=>({...c,added:added.get(c.id),color:pixelIcon(c.id),mono:pixelIcon(c.id,{mono:true})}))})}</script>
+<script type="application/json" id="legacyIds">${JSON.stringify(legacyIds)}</script>
 <script type="application/json" id="records">${JSON.stringify(meta)}</script>
 `

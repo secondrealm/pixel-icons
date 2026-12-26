@@ -5,11 +5,12 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 const dir='./'
 const items=JSON.parse(fs.readFileSync(dir+'icons.json'))
-assert.equal(pixelNames.length,1045)
+assert.equal(pixelNames.length,1100)
 assert.equal(deck.length,54)
 assert.equal(deck.filter(c=>c.suit).length,52)
 assert.deepEqual(deck.filter(c=>!c.suit).map(c=>c.id),['card-joker-red','card-joker-black'])
-assert.deepEqual(pixelVariants,['suit-hearts',...deck.map(c=>c.id)])
+assert.deepEqual(pixelVariants,[])
+for(const c of deck)assert.ok(pixelNames.includes(c.id))
 const allTiles=items.map(t=>t.id)
 for(const [old,id] of Object.entries(legacyIds))assert.equal(pixelIcon(old),pixelIcon(id))
 for(const key of ['id','name']){
@@ -51,29 +52,12 @@ for(const style of ['color','mono']){
    assert.deepEqual([...alpha].sort(),[0,255])
   }
  }
- for(const card of deck){
-  const pixels=await sharp(Buffer.from(pixelIcon(card.id,{mono:style==='mono'}))).ensureAlpha().raw().toBuffer()
-  if(style==='mono'){
-   const inverted=await sharp(Buffer.from(pixelIcon(card.id,{invert:true}))).ensureAlpha().raw().toBuffer()
-   for(let j=0;j<256;j++){
-    const p=pixels.readUInt32BE(j*4)
-    assert.ok(p===0||p===0x101010ff,card.id)
-    assert.equal(inverted.readUInt32BE(j*4),p===0?0:0xffffffff,card.id)
-   }
-  }
-  const key=pixels.toString('hex')
-  assert.ok(!ids.has(key),card.id+' duplicates '+ids.get(key))
-  ids.set(key,card.id)
- }
- assert.equal(ids.size,items.length+deck.length); console.log(style,ids.size,'unique icons, PNG matches SVG at 1x, 2x and 4x')
+ assert.equal(ids.size,items.length); console.log(style,ids.size,'unique icons, PNG matches SVG at 1x, 2x and 4x')
 }
 
-for(const variant of items.filter(i=>i.variantOf)){
- assert.ok(items.some(i=>i.id===variant.variantOf&&!i.variantOf))
-}
 const categories = new Set(items.map(i=>i.category))
 assert.equal(categories.size,17)
-assert.deepEqual(pixelNames,allTiles.filter(id=>id!=='suit-hearts'))
+assert.deepEqual(pixelNames,allTiles)
 assert.throws(()=>pixelIcon('dice'))
 assert.throws(()=>pixelIcon('__proto__'))
 assert.throws(()=>pixelIcon('search',{size:0}))
@@ -82,7 +66,7 @@ const html=fs.readFileSync('index.html','utf8')
 assert.deepEqual([...html.matchAll(/<button data-id="([^"]+)"/g)].map(m=>m[1]),allTiles)
 assert.doesNotMatch(html,/id="(suit|rank|deckZip|deckControls)"/)
 const specimen=fs.readFileSync('specimen.svg','utf8')
-assert.equal((specimen.match(/<g transform=/g)||[]).length,items.length+deck.length+1)
+assert.equal((specimen.match(/<g transform=/g)||[]).length,items.length+1)
 await sharp(Buffer.from(specimen)).resize(500).png().toBuffer()
 
 // Ignore intentional holes and test both axes of the circular silhouette.

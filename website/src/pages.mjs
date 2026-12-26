@@ -22,7 +22,7 @@ const guide=`
 <pre>pixelIcon('home', { mono: true })
 pixelIcon('home', { invert: true })
 pixelIcon('home', { color: '#175483' })</pre>
-<p>Mono uses one ink on a transparent background. Invert uses white ink. Import <code>pixelNames</code> and <code>pixelVariants</code> to list all 1,100 designs.</p>
+<p>Mono uses one ink on a transparent background. Invert uses white ink. Import <code>pixelNames</code> to list all 1,100 designs.</p>
 <h2>Draw your own</h2>
 <p>Start with a <a href="/editor">blank 16 × 16 canvas</a> or choose <strong>Edit this icon</strong> from the gallery. Your first change creates a copy under <a href="/my-icons">My Icons</a>. Use the checkerboard swatch for transparency and the eyedropper to sample a color.</p>
 <p>Use <kbd>P</kbd> for pencil, <kbd>E</kbd> for eraser, <kbd>F</kbd> for fill and <kbd>I</kbd> for eyedropper. Press <kbd>L</kbd>, <kbd>R</kbd> or <kbd>C</kbd> for a line, rectangle or circle. Undo with Command or Control + Z. Hold Shift to redo.</p>

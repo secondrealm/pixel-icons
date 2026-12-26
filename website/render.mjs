@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs'
-import {pixelNames,pixelVariants} from '../pixel-icons.mjs'
+import {legacyIds} from '../source/cards.mjs'
+import {pixelNames} from '../pixel-icons.mjs'
 import {header,page,resources,siteFooter} from './src/pages.mjs'
 const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8')
 import {galleryMarkup,galleryCss,helpers,sheet} from '../source/gallery.mjs'
@@ -9,9 +10,7 @@ const footer=siteFooter
 const content=galleryMarkup(resources+footer)
 const gallery=content+'<script type="text/plain" id="unicode-license">'+read('public/LICENSES/Unicode.txt')+'</script><script defer src="/app.js"></script>'
 const names=new Map(JSON.parse(content.match(/id="records">([^<]+)/)[1]).map(r=>[r.id,r.name]))
-const deck=JSON.parse(content.split('id="deckData">')[1].split('</script>')[0])
-for(const card of deck.cards)names.set(card.id,card.name)
-const ids=new Set([...pixelNames,...pixelVariants,...Object.keys(deck.legacyIds)])
+const ids=new Set([...pixelNames,...Object.keys(legacyIds)])
 const titles={'/':'Pixel Icons · 1,100 icons and a 16×16 editor','/about':'About','/docs':'Docs','/collections':'Collections','/editor':'Pixel Editor','/my-icons':'My Icons'}
 function documentFor(route){
  const [,,id]=route.split('/')

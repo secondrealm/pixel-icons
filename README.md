@@ -6,13 +6,13 @@
 
 [![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase-5a304411.png)](https://pixelicons.art/)
 
-[Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Playing cards](cards.json) · [Licensing](LICENSE.md)
+[Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Licensing](LICENSE.md)
 
 ## Start here
 
 [Download the current offline gallery and editor](https://pixelicons.art/pixel-icons.html) and open the HTML file in your browser. No installation, account or build step is required.
 
-- **Designers** can [download all 1,100 icons](https://pixelicons.art/pixel-icons-assets.zip), including a 54-card deck with red and black Jokers. The ZIP includes color and mono SVGs and PNGs at 16, 32 and 64 pixels.
+- **Designers** can [download all 1,100 icons](https://pixelicons.art/pixel-icons-assets.zip), including all 52 playing cards and two Jokers. The ZIP includes color and mono SVGs and PNGs at 16, 32 and 64 pixels.
 - **Developers** can [download the JavaScript module](https://pixelicons.art/pixel-icons.mjs) or [get the complete v3.0.0 project](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-v3.0.0.zip).
 - **Attribution** · Artwork by Eric Rhodes (Second Realm) under CC BY 4.0. Credit the artist and indicate changes. Code is available under MIT. [License details](LICENSE.md)
 
@@ -71,14 +71,14 @@ pixelIcon('dice-6', { mono: true, label: 'Rolled a six' })
 pixelIcon('mosaic', { size: 32, className: 'view-icon' })
 pixelIcon('home', { invert: true })
 pixelIcon('home', { color: '#b81237' })
-console.log(pixelNames)
+console.log(pixelNames) // All 1,100 icon IDs
 ```
 
 The default size is 16. Multiples of 16 preserve sharp edges. Icons are decorative by default. Give a meaningful standalone icon a label and give every icon-only control an accessible name. Use the six die names from `dice-1` through `dice-6`.
 
 ## Use individual files
 
-For individual playing card files, download the assets ZIP. For other icons, copy the files you need from `color/` or `mono/`. Both contain `svg/`, `png-16/`, `png-32/` and `png-64/`.
+Each of the 1,100 icons has its own files. Copy the files you need from `color/` or `mono/`. Both contain `svg/`, `png-16/`, `png-32/` and `png-64/`.
 
 ```html
 <a href="/notes"><img src="color/svg/note.svg" width="32" height="32" alt=""> Notes</a>
@@ -99,15 +99,6 @@ The build generates the files, icon index, standalone module, gallery and specim
 ## Social & Platforms
 
 43 platform marks and the at sign are available in color, mono and inverted views. Try `pixelIcon('youtube')`, `pixelIcon('github')` or `pixelIcon('at-sign')`. These are unofficial pixel interpretations. Brand names and marks belong to their respective owners.
-
-<details>
-<summary>JavaScript names for cards and suits</summary>
-
-Use `suit-spades`, `suit-hearts`, `suit-diamonds` and `suit-clubs` for the standalone symbols. The original `spade`, `diamond-suit` and `club` identifiers and static paths remain available. The red reaction heart is still `heart`.
-
-Use `pixelVariants` alongside `pixelNames` to list the full collection. Try `pixelIcon('card-q-hearts')`, `pixelIcon('card-joker-red')` or `pixelIcon('card-joker-black')`. The card index is in [cards.json](cards.json).
-
-</details>
 
 ## Credit
 

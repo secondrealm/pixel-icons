@@ -203,13 +203,24 @@ for(const [old,id] of Object.entries(legacyIds))for(const style of ['color','mon
 }
 const entries=new Map(icons.map(i=>[i.id,i]))
 const ordered=categories.map(({id})=>entries.get(id))
-entries.get('suit-hearts').variantOf='heart'
-save('icons.json',JSON.stringify(ordered.map(({name,id,group,category,section,related,recent,variantOf})=>({name,id,group,category,section,related,recent,variantOf})),null,2))
+// Cards use the same catalog and static formats as every other icon.
+const family=entries.get('playing-cards')
+const faces=deck.map(card=>({...family,id:card.id,name:card.name}))
+for(const [i,item] of faces.entries()){
+ for(const style of ['color','mono']){
+  const src='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">'+drawCard(deck[i],style==='mono')+'</svg>'
+  item[style]=src
+  save(style+'/svg/'+item.id+'.svg',src)
+  for(const n of [16,32,64]){
+   save(style+'/png-'+n+'/'+item.id+'.png',await sharp(Buffer.from(src)).resize(n,n,{kernel:'nearest'}).png().toBuffer())
+  }
+ }
+}
+ordered.splice(ordered.indexOf(entries.get('poker-chip'))+1,0,...faces)
+save('icons.json',JSON.stringify(ordered.map(({name,id,group,category,section,related,recent})=>({name,id,group,category,section,related,recent})),null,2))
 const paths=svg=>svg.slice(svg.indexOf('>')+1,-6)
 const artwork=Object.fromEntries(ordered.map(i=>[i.id,[paths(i.color),paths(i.mono)]]))
-const variants=Object.fromEntries(deck.map(card=>[card.id,[drawCard(card,false),drawCard(card,true)]]))
 save('cards.json',JSON.stringify(deck,null,2))
 const helper=fs.readFileSync('source/helper.mjs','utf8').replace('/* ARTWORK */{}',()=>JSON.stringify(artwork))
- .replace('/* CARDS */{}',()=>JSON.stringify(variants))
  .replace('/* LEGACY */{}',()=>JSON.stringify(legacyIds))
 fs.writeFileSync('pixel-icons.mjs','/*! Pixel Icons © 2026 Eric Rhodes (Second Realm) · https://github.com/secondrealm/pixel-icons · artwork https://creativecommons.org/licenses/by/4.0/\n'+fs.readFileSync('LICENSES/MIT.txt','utf8')+'*/\n'+helper)

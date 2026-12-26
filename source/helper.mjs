@@ -1,9 +1,8 @@
 const artwork = /* ARTWORK */{}
-const cards = /* CARDS */{}
 const legacy = /* LEGACY */{}
-export const pixelNames = Object.freeze(Object.keys(artwork).filter(id=>id!=='suit-hearts'))
-export const pixelVariants = Object.freeze(['suit-hearts',...Object.keys(cards)])
-Object.assign(artwork,cards)
+export const pixelNames = Object.freeze(Object.keys(artwork))
+// Retain the export for clients that concatenate the two lists.
+export const pixelVariants = Object.freeze([])
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
 export function pixelIcon(name,{size=16,mono=false,invert=false,color='',label='',className=''}={}){
