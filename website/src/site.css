@@ -74,3 +74,7 @@ h1,.family h2,.edTitle strong,#studio h2{font-family:Georgia,"Times New Roman",s
  .footerDetails{flex-direction:column;align-items:center;text-align:center;font-size:12px;text-wrap:balance}
 }
 @media(max-width:380px){.footerArtist svg{display:none}}
+#use-with-an-agent svg{vertical-align:-3px}
+#docsPrompt{display:block;width:100%;box-sizing:border-box;height:236px;resize:vertical;padding:14px;font:14px/1.45 Menlo,monospace;background:var(--paper);color:var(--ink);border:1px solid;border-radius:0}
+.docsActions{display:flex;align-items:center;gap:16px;margin-top:12px;font:700 13px/1.4 Menlo,monospace}
+#docsCopy{background:var(--gold);min-height:42px;border:1px solid;box-shadow:2px 2px;padding:6px 15px;flex:none}

@@ -1,3 +1,4 @@
+import {agentPrompt} from '../../source/gallery.mjs'
 import {pixelIcon} from '../../pixel-icons.mjs'
 const icon=(name,size=16)=>pixelIcon(name,{size})
 const link=(path,id,label)=>'<a href="'+path+'">'+icon(id)+' '+label+'</a>'
@@ -7,9 +8,30 @@ export function header(active){
 }
 export const resources='<div class="resourceLinks">'+link('/pixel-icons.html','download','Offline gallery')+link('/pixel-icons-assets.zip','zip','All assets')+link('/pixel-icons.mjs','terminal','JavaScript')+'</div>'
 const sample=['pc','ghost','card-q-hearts','coffee','globe','rocket'].map(id=>'<a aria-label="Open '+id+'" href="/icon/'+id+'">'+icon(id,48)+'</a>').join('')
+function setupDocsPrompt(){
+ const field=document.getElementById('docsPrompt')
+ const status=document.getElementById('docsStatus')
+ document.getElementById('docsCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(field.value)}
+  catch{
+   field.focus()
+   field.select()
+   try{if(!document.execCommand('copy'))throw Error()}
+   catch{status.textContent='Prompt selected. Use your device’s Copy command.';return}
+  }
+  status.textContent='Prompt copied!'
+ }
+ field.oninput=()=>{status.textContent=''}
+}
 const guide=`
 <p>Pick an icon in the <a href="/">gallery</a> to download a transparent SVG or PNG, copy its code or open it in the editor.</p>
 <div class="example">${sample}</div>
+<h2 id="use-with-an-agent">${icon('robot',28)} Use with an agent</h2>
+<p>Paste this prompt into your coding agent to try Pixel Icons in your project. You can edit it here first.</p>
+<textarea id="docsPrompt" aria-label="Coding agent prompt" spellcheck="false">${agentPrompt.replaceAll('&','&amp;').replaceAll('<','&lt;')}</textarea>
+<div class="docsActions"><button id="docsCopy">${icon('copy')} Copy prompt</button><span id="docsStatus" aria-live="polite"></span></div>
+<p>Want a specific icon? Open one in the <a href="/">gallery</a>, choose the size and color mode, then select <strong>Use with an agent</strong>. Personal designs include the SVG itself. See the <a href="https://github.com/secondrealm/pixel-icons/blob/main/AGENTS.md">agent integration guide</a> for setup and attribution.</p>
+<script>(${setupDocsPrompt.toString()})()</script>
 <h2>Use an icon on a website</h2>
 <p>Download <a href="/pixel-icons.mjs">pixel-icons.mjs</a> and put it beside your HTML file. Serve both files together. The module works without a package manager or runtime dependencies.</p>
 <pre>&lt;span id="icon"&gt;&lt;/span&gt;

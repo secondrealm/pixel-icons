@@ -205,7 +205,8 @@ function update(){
  $('[role=status]').textContent=''
  persist()
  const single=!review&&!$('#detail').hidden
- $('#iconAI').hidden=$('#stepper').hidden=$('#related').hidden=$('#editIcon').hidden=!single
+ if($('#iconAI'))$('#iconAI').hidden=!single
+ $('#stepper').hidden=$('#related').hidden=$('#editIcon').hidden=!single
  $('#editIcon span').textContent=mine.has(id)?'Edit my icon':'Edit this icon'
  $('#copyLink').hidden=mine.has(id)
  if(mine.has(id))$('#sample').textContent=standaloneCode(markup())
@@ -273,6 +274,7 @@ function showPrompt(single){
  agent.showModal()
  agent.scrollTop=agentText.scrollTop=0
 }
+if(agent){
 $('#useAI').onclick=()=>showPrompt(false)
 $('#iconAI').onclick=()=>showPrompt(true)
 $('#closeAI').onclick=()=>agent.close()
@@ -287,6 +289,7 @@ $('#copyAI').onclick=async()=>{
  agentStatus.textContent='Prompt copied!'
 }
 agentText.oninput=()=>{agentStatus.textContent=''}
+}
 $('#guide').onclick=()=>openPanel()
 $('#dismiss').onclick=()=>dialog.close()
 dialog.onclose=()=>{
@@ -398,7 +401,7 @@ $('#credit').onclick=()=>copy(credit+(mode==='invert'?' · Inverted':'')+(option
 
 document.addEventListener('keydown',event=>{
  if(offline&&$('#offlineGallery').hidden)return
- if(!studio.hidden||folders.open||agent.open||dialog.open||event.altKey||event.metaKey||event.ctrlKey||event.isComposing)return
+ if(!studio.hidden||folders.open||agent?.open||dialog.open||event.altKey||event.metaKey||event.ctrlKey||event.isComposing)return
  const key=event.key,target=event.target
  if(key==='Escape'){
   if(selecting){selecting=false;syncSelection()}

@@ -12,7 +12,7 @@ const count=items.length
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icon=(id,size=16)=>pixelIcon(id,{size})
 const mark=icon('pc',96)
-const agentPrompt=read('README.md').split('## Use with an agent')[1].split('```text')[1].split('```')[0].trim()
+export const agentPrompt=read('README.md').split('## Use with an agent')[1].split('```text')[1].split('```')[0].trim()
 const logo=read('color/svg/pc.svg')
 const part=(id,style)=>read(style+'/svg/'+id+'.svg')
 const keywords=JSON.parse(read('source/keywords.json'))
