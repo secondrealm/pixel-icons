@@ -116,8 +116,15 @@ function refilter(){
 }
 function populate(){
  subcategory.replaceChildren(new Option('All subcategories',''))
- subcategory.disabled=!category.value
- for(const [name,parent] of parents)if(parent===category.value)subcategory.add(new Option(name,name))
+ for(const option of category.options){
+  if(!option.value||(category.value&&option.value!==category.value))continue
+  const group=category.value?subcategory:document.createElement('optgroup')
+  if(group!==subcategory){
+   group.label=option.textContent
+   subcategory.append(group)
+  }
+  for(const [name,parent] of parents)if(parent===option.value)group.append(new Option(name,name))
+ }
 }
 field.oninput=refilter
 category.onchange=()=>{populate();arrange();refilter()}
@@ -662,6 +669,7 @@ for(const control of settings){
  const value=initial[control.id]
  if(control.type==='color'?/^#[0-9a-f]{6}$/i.test(value):[...control.options].some(o=>o.value===value))control.value=value
 }
+populate()
 appearance()
 if(sort.value!=='category')arrange()
 filter()

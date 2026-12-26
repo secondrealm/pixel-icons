@@ -58,7 +58,7 @@ export const galleryMarkup=(bottom)=>`<div id="browse">
 <div class="edEntry"><button id="createIcon">${icon('pencil')} Create an icon</button><button id="myIcons" aria-pressed="false">${icon('folder')} My Icons <span>0</span></button></div>
 <div class="tools"><div class="search">${icon('search',20)}<input type="search" aria-label="Search by name, keyword or emoji" placeholder="Name, keyword or emoji…" autocomplete="off"></div>
 <div class="picker"><select aria-label="Category" id="category"><option value="">All categories</option>${groups.map(n=>'<option>'+escape(n)+'</option>').join('')}</select><span aria-hidden="true"></span></div>
-<div class="picker"><select aria-label="Subcategory" id="subcategory" disabled><option value="">All subcategories</option></select><span aria-hidden="true"></span></div>${mode}</div>
+<div class="picker"><select aria-label="Subcategory" id="subcategory"><option value="">All subcategories</option></select><span aria-hidden="true"></span></div>${mode}</div>
 <div class="displayTools">
 <div class="switches" role="group" aria-label="Gallery view">${['grid','compact-grid','list'].map((v,i)=>'<button data-view="'+v+'" title="'+['Grid','Compact grid','List'][i]+'" aria-label="'+['Grid','Compact grid','List'][i]+'">'+icon(v)+'</button>').join('')}</div>
 <label>Size <select id="density"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label>

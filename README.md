@@ -30,7 +30,7 @@ All 1,100 icons are listed in `icons.json` and `pixelNames`. See the [upgrade no
 
 ![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery-4f4b8aeb.png)
 
-Browse 17 categories and 81 subcategories. Choosing a category unlocks its subcategories. Related filters reuse one entry per icon. For example, Ghost is filed under Halloween and also appears in Fantasy.
+Browse 17 categories and 81 subcategories. Choose a subcategory directly or select a category first to narrow the list. Related filters reuse one entry per icon. For example, Ghost is filed under Halloween and also appears in Fantasy.
 
 **Color** uses the original artwork. **Mono** uses a single ink on transparency. **Invert** turns that same ink white. Custom backgrounds only affect the preview. Choose a size of 16, 24, 32, 48, 64 or 128 pixels. Download SVG or PNG, or copy SVG, PNG, a data URI or JavaScript.
 
