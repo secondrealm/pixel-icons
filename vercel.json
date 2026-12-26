@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:site",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/docs", "destination": "/docs.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/collections", "destination": "/collections.html" },
+    { "source": "/my-icons", "destination": "/my-icons.html" },
+    { "source": "/icon/:id", "destination": "/index.html" },
+    { "source": "/editor", "destination": "/editor.html" },
+    { "source": "/editor/:id", "destination": "/editor.html" }
+  ],
+  "headers": [
+    { "source": "/pixel-icons.html", "headers": [{"key":"Content-Disposition","value":"attachment; filename=pixel-icons.html"}] },
+    { "source": "/pixel-icons.mjs", "headers": [{"key":"Content-Disposition","value":"attachment; filename=pixel-icons.mjs"}] },
+    { "source": "/specimen.svg", "headers": [{"key":"Content-Disposition","value":"attachment; filename=specimen.svg"}] }
+  ]
+}

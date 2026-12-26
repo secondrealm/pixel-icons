@@ -103,3 +103,10 @@ The module exposes 1,047 primary names in `pixelNames`. The separate `pixelVaria
 ## Credit
 
 [Pixel Icons](https://github.com/secondrealm/pixel-icons) © 2026 Eric Rhodes (Second Realm) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the creator and indicate any changes. The software is licensed under MIT and Help Menu Ink Black under SIL OFL 1.1. See [LICENSE.md](LICENSE.md) for the full breakdown, including Unicode search data and third-party marks.
+
+## Website
+
+Run `npm start` with Node.js 22 or later to preview the website at http://127.0.0.1:4185.
+The website uses the v3.0.0 snapshot in `website/public`. Run `npm run build:site`
+to generate the static site in `dist/`. Vercel serves this directory and uses the
+rewrites in `vercel.json` for direct links. The library build remains separate.

@@ -7,7 +7,11 @@
   "type": "module",
   "scripts": {
     "build": "node source/build.mjs && node source/gallery.mjs",
-    "test": "node source/verify.mjs"
+    "test": "node source/verify.mjs",
+    "build:site": "node website/build.mjs",
+    "start": "node website/server.mjs"
   },
-  "devDependencies": { "sharp": "0.34.5" }
+  "devDependencies": {
+    "sharp": "0.34.5"
+  }
 }
