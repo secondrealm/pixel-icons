@@ -23,7 +23,7 @@ export const catalog = {
   "Retro Computing": {
     "Classic hardware": "pc crt-monitor floppy-drive cd-rom fax-machine pager macintosh laptop test-pattern joystick floppy-525 computer-virus screensaver recycle-bin trackball wired-mouse dot-matrix disk-drive cassette-player boombox camcorder pocket-calculator handheld-console pda flip-phone",
     "Classic operating systems": "desktop window-minimize window-maximize window-restore window-close control-panel task-manager system-preferences command-prompt blue-screen sad-computer happy-computer bomb-error beach-ball",
-    "Old internet": "guestbook modem dial-up guest-counter web-ring construction www error-404 broken-link download-manager popup-window chatroom payphone homepage-badge gif jpg jpeg maintenance site-award hyperlink visitor-pass web-directory search-engine popup-blocker buddy-list pixel-heart download-disk",
+    "Old internet": "guestbook modem dial-up guest-counter web-ring construction www error-404 broken-link download-manager popup-window chatroom payphone homepage-badge gif jpg jpeg maintenance site-award visitor-pass web-directory search-engine popup-blocker buddy-list download-disk",
     "Internet culture": "flying-toaster troll lurker spam-can broken-image busy-cursor blinking-cursor captcha smiley-badge web-crawler loading-bar spider-web"
   },
   "Communication": {
@@ -198,8 +198,8 @@ const recent = new Set([
   "palm-tree maple-leaf watering-can sunflower-seeds pill syringe bandage stethoscope heart-pulse blood-drop",
   "tooth medical-kit crutch face-mask bus truck tractor scooter skateboard canoe",
   "hot-air-balloon cable-car police-car bullet-train chess-king chess-rook chess-queen chess-bishop suit-spades suit-clubs",
-  "suit-diamonds domino bowling ping-pong maintenance site-award hyperlink visitor-pass web-directory search-engine",
-  "popup-blocker buddy-list pixel-heart download-disk stapler index-cards pushpin-board pen highlighter binder-clip",
+  "suit-diamonds domino bowling ping-pong maintenance site-award visitor-pass web-directory search-engine",
+  "popup-blocker buddy-list download-disk stapler index-cards pushpin-board pen highlighter binder-clip",
   "desk-calendar glue lava-lamp washing-machine fridge microwave coffee-maker blender floor-lamp vacuum",
   "alarm-radio saw axe pickaxe nut-and-bolt pliers drill brick tool-belt level",
   "safety-vest yarn thread sewing-needle safety-pin knot buttons measuring-tape origami paint-tube",

@@ -310,5 +310,19 @@
     "name": "King of clubs",
     "rank": "K",
     "suit": "clubs"
+  },
+  {
+    "id": "card-joker-red",
+    "name": "Red Joker",
+    "rank": "Joker",
+    "suit": null,
+    "ink": "red"
+  },
+  {
+    "id": "card-joker-black",
+    "name": "Black Joker",
+    "rank": "Joker",
+    "suit": null,
+    "ink": "black"
   }
 ]

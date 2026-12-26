@@ -21,7 +21,7 @@ for(const card of cards){
  b.innerHTML='<span class="art">'+card.color+card.mono+'</span>'
  b.append(card.name)
  rack.append(b)
- records.push({...deckEntry,id:card.id,name:card.name,added:card.added,card:true,words:normalizeSearch(card.name+' '+card.id)})
+ records.push({...deckEntry,id:card.id,name:card.name,added:card.added,card:true,words:normalizeSearch(card.name+' '+card.id+' playing cards deck casino poker '+(card.rank==='Joker'?' 🃏 jester wild card':''))})
 }
 const buttons=new Map(all('.tiles button[data-id]').map(b=>[b.dataset.id,b]))
 const tiles=records.map(t=>buttons.get(t.id))
@@ -186,22 +186,11 @@ function graphic(n,tile=current,prefs=options()){
  }
  return svg
 }
-const suit=$('#suit'),rank=$('#rank')
-function pickCard(){
- current=byId.get(rank.value?'card-'+rank.value.toLowerCase()+'-'+suit.value:'playing-cards')
- navigate(current)
-}
-rank.onchange=pickCard
-suit.onchange=()=>{if(!rank.value)rank.value='A';pickCard()}
 function update(){
  document.body.classList.toggle('inverted',mode==='invert')
  document.body.classList.toggle('bw',mode!=='color')
  for(const b of all('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
  const id=current.dataset.id,prefs=options()
- const card=cardById.get(id)
- $('#deckControls').hidden=review||(!card&&id!=='playing-cards')
- if(card){suit.value=card.suit;rank.value=card.rank}
- else if(id==='playing-cards')rank.value=''
  document.body.style.setProperty('--ink-color',prefs.ink)
  $('#inking').hidden=mode!=='mono'
  $('#hex').textContent=prefs.ink.toUpperCase()
@@ -332,9 +321,8 @@ $('#png').onclick=async()=>{
  try{save(name,await png(markup(),Number(size.value)))}
  catch{$('[role=status]').textContent='Could not create PNG. Try SVG.'}
 }
-$('#bundle').onclick=()=>makeZip($('#bundle'),[...chosen],'pixel-icons')
-$('#deckZip').onclick=()=>makeZip($('#deckZip'),cards.map(c=>c.id),'playing-cards')
-async function makeZip(button,ids,prefix){
+$('#bundle').onclick=()=>makeZip($('#bundle'),[...chosen])
+async function makeZip(button,ids){
  if(busy)return
  const prefs=options(),encode=new TextEncoder()
  const status=$('[role=status]')
@@ -349,7 +337,7 @@ async function makeZip(button,ids,prefix){
    const image=await png(svg,prefs.n)
    entries.push(['svg/'+id+'.svg',encode.encode(svg)],['png-'+prefs.n+'/'+id+'.png',new Uint8Array(await image.arrayBuffer())])
   }
-  save(prefix+'-'+prefs.mode+'-'+prefs.n+'.zip',collectionZip(entries))
+  save('pixel-icons-'+prefs.mode+'-'+prefs.n+'.zip',collectionZip(entries))
   status.textContent='ZIP ready · '+ids.length+' icons'
  }catch{status.textContent='ZIP could not be created. Your selection is saved for this session.'}
  finally{busy=button.disabled=false}

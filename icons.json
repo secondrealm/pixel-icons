@@ -2303,15 +2303,6 @@
     "recent": true
   },
   {
-    "name": "Hyperlink",
-    "id": "hyperlink",
-    "group": "Retro internet",
-    "category": "Retro Computing",
-    "section": "Old internet",
-    "related": [],
-    "recent": true
-  },
-  {
     "name": "Visitor pass",
     "id": "visitor-pass",
     "group": "Retro internet",
@@ -2358,15 +2349,6 @@
     "related": [
       "Messaging"
     ],
-    "recent": true
-  },
-  {
-    "name": "Pixel heart",
-    "id": "pixel-heart",
-    "group": "Retro internet",
-    "category": "Retro Computing",
-    "section": "Old internet",
-    "related": [],
     "recent": true
   },
   {

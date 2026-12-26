@@ -3735,11 +3735,6 @@ icon('Maintenance',()=>{
 icon('Site award',()=>{
  box(5,6,10,15,'d');disk(7.5,6,6,'y');art(5,3,'..k/..k/kkkkk/.kkk/.k.k')
 })
-icon('Hyperlink',()=>{
- for(const x of [0,5,10])art(x,0,'d...d/d...d/d.d.d/d.d.d/.d.d')
- rect(0,6,15,6,'d')
- art(6,5,'...k/..kyk/..kyk/..kykkk/kkkykyykk/kyyyyykyyk/.kyyyyyyok/.kyyyyyyok/..kyyyyok/...kyyyok/...kkkkkk')
-})
 icon('Visitor pass',()=>{
  box(1,4,14,14);box(6,0,9,5,'b');disk(5,8,2,'a');rect(3,11,7,12,'d');rect(9,8,12,8);rect(9,10,11,10)
 })
@@ -3757,10 +3752,6 @@ icon('Popup blocker',()=>{
 icon('Buddy list',()=>{
  box(1,0,14,15);rect(2,1,13,3,'d')
  for(let y of [5,9,12]){rect(3,y,5,y+1,y===9?'m':'t');rect(8,y,12,y)}
-})
-icon('Pixel heart',()=>{
- art(0,1,'..kkk...kkk/.krrrk.krrrk/krwwrrkrrrrrk/kwrrrrrrrrrrk/krrrrrrrrrrrk/.krrrrrrrrrk/..krrrrrrrk/...krrrrrk/....krrrk/.....krk/......k')
- art(9,7,'k/kk/kwk/kwwk/kwwwk/kwkkkk/kk.kwk/....kk')
 })
 icon('Download disk',()=>{
  box(1,2,14,14,'d');box(3,2,10,6,'l');box(3,9,11,14)

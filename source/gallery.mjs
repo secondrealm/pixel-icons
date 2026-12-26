@@ -1,7 +1,7 @@
 import {editorUI} from './editor-ui.mjs'
 import {icons as drawings,colors} from './draw.mjs'
 import {platforms} from './platforms.mjs'
-import {deck,suits,ranks,legacyIds} from './cards.mjs'
+import {deck,legacyIds} from './cards.mjs'
 import fs from 'node:fs'
 import {pixelIcon, pixelNames, pixelVariants} from '../pixel-icons.mjs'
 import {normalizeSearch,matchesSearch} from './aliases.mjs'
@@ -88,13 +88,6 @@ ${bottom}
 <div id="stepper"><button id="prev">${icon('back')} Prev</button><span></span><button id="next">Next ${icon('forward')}</button></div>
 <div id="single"><button id="favorite" aria-pressed="false">${icon('heart')} <span>Favorite</span></button><button id="saveIcon">${icon("folder")} Collections</button><button id="collect" aria-pressed="false">${icon('zip')} <span>Add to ZIP</span></button></div>
 <button id="editIcon">${icon('pencil')} <span>Edit this icon</span></button>
-<div id="deckControls" hidden>
-<div class="cardsRow">
-<label>Suit<select id="suit">${suits.map((s,i)=>'<option value="'+s+'">'+'♠♥♦♣'[i]+' '+s[0].toUpperCase()+s.slice(1)+'</option>').join('')}</select></label>
-<label>Rank<select id="rank"><option value="">Deck icon</option>${ranks.map(r=>'<option value="'+r+'">'+({A:'Ace',K:'King',Q:'Queen',J:'Jack'}[r]||r)+'</option>').join('')}</select></label>
-</div>
-<button id="deckZip">${icon('zip')} Download all 52 cards</button>
-</div>
 <div id="chosen"  hidden></div>
 <div class="preview"><div id="large"></div><div class="options">${mode}
 <label>Size <select id="size">${[16,24,32,48,64,128].map(n=>'<option value="'+n+'"'+(n===32?' selected':'')+'>'+n+' px</option>').join('')}</select></label>

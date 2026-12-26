@@ -33,7 +33,7 @@ function documentFor(route){
 }
 const types={html:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',svg:'image/svg+xml',png:'image/png',zip:'application/zip',md:'text/plain',txt:'text/plain'}
 const files=new Map([['/app.js',Buffer.from(app)],['/site.css',Buffer.from(css)]])
-for(const file of ['favicon.svg','pixel-icons-assets-v3.0.0.zip','showcase.png','LICENSE.md','LICENSES/CC-BY-4.0.txt','LICENSES/Unicode.txt','LICENSES/MIT.txt','LICENSES/HelpMenuInk-OFL.txt']){
+for(const file of ['favicon.svg','pixel-icons-assets.zip','pixel-icons-assets-v3.0.0.zip','showcase.png','LICENSE.md','LICENSES/CC-BY-4.0.txt','LICENSES/Unicode.txt','LICENSES/MIT.txt','LICENSES/HelpMenuInk-OFL.txt']){
  files.set('/'+file,readFileSync(new URL('public/'+file,import.meta.url)))
 }
 files.set('/pixel-icons.mjs',Buffer.from(read('../pixel-icons.mjs')))
@@ -41,7 +41,7 @@ files.set('/specimen.svg',Buffer.from(sheet))
 files.set('/pixel-icons.html',Buffer.from(offlinePage()))
 
 function offlinePage(){
- const embedded=['/pixel-icons.mjs','/specimen.svg','/pixel-icons-assets-v3.0.0.zip','/LICENSE.md','/LICENSES/MIT.txt','/LICENSES/Unicode.txt']
+ const embedded=['/pixel-icons.mjs','/specimen.svg','/pixel-icons-assets.zip','/LICENSE.md','/LICENSES/MIT.txt','/LICENSES/Unicode.txt']
  const assets=embedded.map(path=>`<script type="application/octet-stream" data-file="${path}">${files.get(path).toString('base64')}</script>`).join('')
  const info=['/docs','/about'].map(path=>`<section hidden data-info="${path}">${page(path,titles[path])}${footer}</section>`).join('')
  const body=header('/')+'<div id="offlineGallery">'+content+'</div>'+info

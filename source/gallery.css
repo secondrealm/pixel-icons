@@ -214,12 +214,6 @@ input[type=color]{width:40px;height:34px;cursor:pointer;padding:1px;border:1px s
  .picker select:disabled+span{opacity:.7}
 }
 @media(max-width:350px){.picker span{font-size:11px}}
-.cardsRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cardsRow label{display:grid;gap:4px}
-.cardsRow select{width:100%;min-width:0;background:white}
-#deckZip{width:100%;text-decoration:underline;padding:10px 0;margin-bottom:5px}
-button[data-id=playing-cards]::after{content:"52";position:absolute;right:3px;top:3px;font-size:10px;padding:1px 3px;background:var(--gold);border:1px solid}
-.selecting button[data-id=playing-cards]::after{content:"";border:0;padding:0}
 
 /* Gallery controls and responsive display modes */
 .displayTools,.switches,.displayTools label,#activeList,#stepper,#newList,#lists>div{display:flex;align-items:center}
@@ -306,7 +300,7 @@ button[data-id=playing-cards]::after{content:"52";position:absolute;right:3px;to
 }
 .night{color-scheme:dark;--paper:#191c24;--ink:#fff9e8;--blue:#24587a;--rule:#464b57;--gold:#705000}
 .night .mode button[aria-pressed=true]{color:#101010}
-.night :is(.search,input,kbd,.cardsRow select){background:#272d39}
+.night :is(.search,input,kbd){background:#272d39}
 .night .tiles button.picked{background:#174469}
 .night .art,.night #related svg{background:#f9f6eb;box-shadow:0 0 0 3px #f9f6eb}
 .night .inverted .art,.night .inverted #related svg{background:#484e5b;box-shadow:0 0 0 3px #484e5b}
