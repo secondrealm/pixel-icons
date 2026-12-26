@@ -1,37 +1,84 @@
-# Pixel Icons
+# Pixel Icons 3.0
 
-128 little icons for the World Wide Web.
+**1,100 little icons for the World Wide Web.** Browse the collection, draw your own on a 16 × 16 grid and export exactly what you need. Everything runs in your browser, even offline.
 
-Drawn on a 16 × 16 grid in sixteen collections across two volumes. Every icon comes in color and monochrome, with transparent backgrounds and crisp edges.
+![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase.png)
 
-![Volume 2](pixel-icons-2.png)
+[Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Playing cards](cards.json) · [Licensing](LICENSE.md)
 
-[Volume 2 monochrome](pixel-icons-2-mono.png)
+## Start here
 
-![Pixel Icons color specimen](pixel-icons.png)
+Download and unzip the project, then open **index.html** in a browser. No installation, account or build step is required.
 
-[Monochrome specimen](pixel-icons-mono.png) · [Icon index](icons.json)
+| I want to… | Start with |
+| --- | --- |
+| Find an icon | Search by name, keyword or emoji. Try `retro`, `queen of hearts` or 💪 |
+| Draw an icon | **Create an icon** opens a blank canvas |
+| Customize a design | Open an icon and choose **Edit this icon** |
+| Save a set | **Select** → **Save to collection** or **Review ZIP** |
+| Use icons in a project | Copy an SVG or PNG, or import [pixel-icons.mjs](pixel-icons.mjs) |
 
-## Browse and download
+## Gallery
 
-Download the repository ZIP, unzip it and open **index.html** in a browser. Choose Color or Mono and a format, then click an icon to save it. The gallery works offline.
+![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery.png)
 
-## Use an icon
+Browse 17 categories and 81 subcategories. Choosing a category unlocks its subcategories. Related filters reuse one entry per icon. For example, Ghost is filed under Halloween and also appears in Fantasy.
 
-Copy the files you need from `color/` or `mono/`. Each folder contains `svg/`, `png-16/`, `png-32/` and `png-64/`. The filename stays the same across sizes.
+**Color** uses the original artwork. **Mono** uses a single ink on transparency. **Invert** turns that same ink white. Custom backgrounds only affect the preview. Choose a size of 16, 24, 32, 48, 64 or 128 pixels. Download SVG or PNG, or copy SVG, PNG, a data URI or JavaScript.
+
+Use Grid for names, Compact grid for artwork only, or List for a side-by-side view. Size changes the gallery thumbnails independently of the export size. Category restores the original sections. A–Z and Newest show a single sorted gallery. Newest uses the historical source order within release batches where individual dates are unavailable.
+
+Random picks from the current results. In the picker, use Prev and Next or the left and right arrow keys to step through those results. Related icons can take you outside the filter. Copy link shares the icon by its ID, for example `#icon/github`. A local or private URL requires access to the same gallery. Copy PNG uses the chosen export size and transparent background. If clipboard access is unavailable, use the PNG download.
+
+Open Collections in the picker to save or remove an icon. Use Select → Save to collection for a batch. The main Collections button lets you view, rename or delete a list. Saved collections, favorites, light or dark theme, view, size, sort, appearance, custom ink and preview settings are local to this browser and origin. Download ZIPs to keep copies of your selected artwork.
+
+Press / to search, use the arrow keys to browse, Enter to inspect and Escape to close. Press F on a focused icon to toggle a favorite. Favorites stay in the current browser when local storage is available. Use Select to collect icons across searches and review the selection before downloading a ZIP. Everything works offline. The 16-pixel flags simplify emblems and use hatching in monochrome. The QR code is decorative.
+
+## Pixel Editor
+
+![The PC icon open in the editor with tools, palette and live previews](previews/editor.png)
+
+Choose **Create an icon** or **Edit this icon**. The editor starts with a transparent 16×16 canvas or a copy of the original color artwork. The first edit creates a personal design in My Icons. Changes are saved in this browser as you go. Save returns to My Icons, and Duplicate starts another copy. Personal designs and collections stay on this device and origin. Export before clearing browser storage or changing devices.
+
+Use Pencil (P), Eraser (E), Fill (F), Eyedropper (I), Line (L), Rectangle (R), or Circle (C). Right-click to erase. Use Ctrl/Cmd+Z to undo and Ctrl/Cmd+Shift+Z to redo. Above 100% zoom, select Pan to move across the canvas. The checkerboard represents transparency.
+
+Download SVG or PNG, copy an SVG or PNG, or copy standalone JavaScript for an element with the ID `icon`. Copy PNG requires an available clipboard. My Icons also works with collections and batch ZIPs. Personal designs use a brightness threshold for the gallery's Mono and Invert previews. Editing and color exports keep the full original colors.
+
+## Use in code
+
+Save [pixel-icons.mjs](pixel-icons.mjs) beside your page and serve the folder over HTTP. The module works in modern browsers and Node.js and has no runtime dependencies. It returns a complete SVG string for each name.
 
 ```html
-<a href="/notes">
-  <img src="color/svg/note.svg" width="32" height="32" alt="">
-  Notes
-</a>
+<button><span id="icon"></span> Search</button>
+<script type="module">
+  import { pixelIcon } from './pixel-icons.mjs'
+  document.querySelector('#icon').innerHTML = pixelIcon('search', { size: 32 })
+</script>
 ```
 
-For the sharpest results, display icons at multiples of 16 pixels. Give icon-only controls an accessible name.
+```js
+import { pixelIcon, pixelNames } from './pixel-icons.mjs'
 
-## Edit and rebuild
+pixelIcon('dice-6', { mono: true, label: 'Rolled a six' })
+pixelIcon('mosaic', { size: 32, className: 'view-icon' })
+pixelIcon('home', { invert: true })
+pixelIcon('home', { color: '#b81237' })
+console.log(pixelNames)
+```
 
-Use Node.js 22 or newer with npm. The drawings and palette live in [source/draw.mjs](source/draw.mjs).
+The default size is 16. Multiples of 16 preserve sharp edges. Icons are decorative by default. Give a meaningful standalone icon a label and give every icon-only control an accessible name. Use the six die names from `dice-1` through `dice-6`.
+
+## Use individual files
+
+The 52 individual cards are rendered on demand by the gallery and module and are also bundled in the assets ZIP. For other designs, copy only the assets you need from `color/` or `mono/`. Both contain `svg/`, `png-16/`, `png-32/` and `png-64/`.
+
+```html
+<a href="/notes"><img src="color/svg/note.svg" width="32" height="32" alt=""> Notes</a>
+```
+
+## Build locally
+
+Use Node.js 22 or newer. The artwork lives in [draw.mjs](source/draw.mjs), [platforms.mjs](source/platforms.mjs) and [cards.mjs](source/cards.mjs). Edit [categories.mjs](source/categories.mjs) for gallery order and [keywords.json](source/keywords.json) for search terms.
 
 ```sh
 npm ci
@@ -39,22 +86,20 @@ npm run build
 npm test
 ```
 
-The build regenerates the artwork, icon index and standalone gallery. Tests check that each style has 128 distinct images and that every PNG matches the corresponding SVG at its export scale. The specimen sheets use the gallery views `#print`, `#print-mono`, `#print2` and `#print2-mono`.
+The build generates the files, icon index, standalone module, gallery and specimen. Tests verify names, exports, rendered pixels, gallery coverage and duplicate designs.
 
-## Credits and licensing
+## Social & Platforms
 
-Originally designed for The Help Menu by Eric Rhodes (Second Realm).
+43 platform marks and the at sign are available in color, mono and inverted views. Try `pixelIcon('youtube')`, `pixelIcon('github')` or `pixelIcon('at-sign')`. These are unofficial pixel interpretations. Brand names and marks belong to their respective owners.
 
-| Component | License |
-| --- | --- |
-| Icons in all formats | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
-| Code and gallery software | [MIT](LICENSES/MIT.txt) |
-| Help Menu Ink Black | [SIL OFL 1.1](fonts/HelpMenuInk-OFL.txt) |
+## Playing cards
 
-Copy this credit for unmodified icons. If you adapt them, add a short description of your changes.
+In Games & Sports, choose Cards & casino, then Playing cards. Choose a suit and rank for an individual card, or download all 52 as SVGs and PNGs in the selected size and mode. The deck has no jokers. Search by names like “queen of hearts” or “ace of spades”.
 
-```markdown
-[Pixel Icons](https://github.com/secondrealm/pixel-icons) © 2026 Eric Rhodes (Second Realm), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-```
+Use `suit-spades`, `suit-hearts`, `suit-diamonds` and `suit-clubs` for the standalone symbols. The original `spade`, `diamond-suit` and `club` identifiers and static paths remain available. The red reaction heart is still `heart`.
 
-See [licensing details](LICENSE.md) for the scope of each license.
+The module exposes 1,047 primary names in `pixelNames`. The separate `pixelVariants` list includes the suit heart and 52 cards, such as `pixelIcon('card-q-hearts')` and `pixelIcon('card-10-clubs')`. The card index is in [cards.json](cards.json).
+
+## Credit
+
+[Pixel Icons](https://github.com/secondrealm/pixel-icons) © 2026 Eric Rhodes (Second Realm) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the creator and indicate any changes. The software is licensed under MIT and Help Menu Ink Black under SIL OFL 1.1. See [LICENSE.md](LICENSE.md) for the full breakdown, including Unicode search data and third-party marks.

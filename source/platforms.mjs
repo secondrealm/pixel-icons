@@ -1,0 +1,712 @@
+// Original pixel interpretations. Rows are centered on a 16px canvas.
+// # is the main ink, w is white. Additional palette entries carry their mono tone.
+export const platforms=[]
+let section
+function mark(name,ink,shape,rows,terms,extra={},light=''){
+ const id=name.toLowerCase().replaceAll(' ','-')
+ const palette={'#':ink,w:'#ffffff',k:'#101010',...extra}
+ const grid=Array(256).fill('.')
+ for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+  const dx=Math.min(x,15-x),dy=Math.min(y,15-y)
+  if(shape==='round'&&Math.hypot(x-7.5,y-7.5)<8||
+     shape==='tile'&&dx+dy>=2||shape==='wide'&&dy>=2&&dx+dy>=4)grid[16*y+x]='#'
+ }
+ const lines=rows.trim().split(/\s+/),width=Math.max(...lines.map(r=>r.length))
+ if(width>16||lines.length>16)throw Error(name+' dimensions')
+ const left=(16-width)>>1,top=(16-lines.length)>>1
+ lines.forEach((row,y)=>[...row].forEach((c,x)=>{
+  if(c==='.')return
+  if(!palette[c])throw Error(name+' pixel '+c)
+  grid[(top+y)*16+left+x]=c
+ }))
+ platforms.push({name,id,section,terms,grid,palette,light:'w'+light,group:'Social & Platforms'})
+}
+section='Social networks'
+mark('X','#101010','',`
+####.......###
+.####.....###
+.##.##...###
+..##.##.###
+...##.####
+....##.##
+.....##.##
+.....###.##
+....####.##
+...###.##.##
+..###...##.##
+.###.....##.##
+###.......####
+`,'twitter x.com tweet')
+mark('Twitter','#1da1f2','',`
+..........###..#
+#........######.
+##......########
+####....#######
+.##############
+.##############
+..############
+.#############
+..###########
+....########
+..#########
+#########
+..#####
+`,'classic bird tweet')
+mark('Instagram','#e52e76','tile',`
+..pppppppppppp
+.pppppppppppppp
+ppppwwwwwwwwpppp
+pppww......wwppp
+ppw..........wpp
+..w...wwww.w.w
+..w..ww..ww..w
+..w..w....w..w
+..w..w....w..w
+..w..ww..ww..w
+..wooowwwwooowo
+oowoooooooooowoo
+ooowwoooooowwooo
+oooowwwwwwwwoooo
+.oyyyyyyyoooooo
+..yyyyyyyyoooo
+`,'insta ig photos reels',{p:'#973bc5',o:'#fa6140',y:'#ffa42c'})
+mark('TikTok','#101010','',`
+.......ccc##
+.......cc###r
+.......cc###rr
+.......cc####rr
+.......cc######
+.......cc###rrr
+..cccc.cc###..r
+.cc###rcc###
+cc####rcc###
+c##r...cc###
+c##r...cc###
+c###r.c###rr
+.c#######rr
+..######rr
+...rrrrr
+`,'tik tok video',{c:'#20dada',r:'#ff2850'})
+mark('Facebook','#1877f2','round',`
+............
+.......wwwww
+......wwwwww
+.....wwww
+.....www
+.....www
+..wwwwwwwww
+..wwwwwwwww
+..wwwwwwww
+.....www
+.....www
+.....www
+.....www
+.....www
+.....www
+.....www
+`,'fb social network')
+mark('LinkedIn','#0969ae','tile',`
+.ww.........
+www
+.ww
+....
+www.ww.wwww
+www.wwwwwwww
+www.www..www
+www.www..www
+www.www..www
+www.www..www
+www.www..www
+www.www..www
+`,'linked in work jobs professional')
+mark('Bluesky','#1285fe','',`
+##............##
+####........####
+######....######
+#######..#######
+################
+################
+.##############
+..############
+.....######
+..############
+.######..######
+.######..######
+..####....####
+...##......##
+`,'bsky butterfly')
+mark('Threads','#101010','',`
+....#######
+..###########
+.###.......###
+.##.........##
+##...#####...#
+##..#######
+##.......##
+##...########
+##..##...##.##
+##..##...##..##
+.##..#####...##
+.##...###....##
+..##........##
+...##########
+.....######
+`,'meta thread')
+mark('Mastodon','#6251de','',`
+...##########
+.##############
+################
+###www####www###
+##wwwww##wwwww##
+##ww#wwwwww#ww##
+##ww##wwww##ww##
+##ww###ww###ww##
+##ww########ww##
+################
+.##############
+.###..#######
+.#####
+..#########
+....######
+`,'fediverse toot decentralized')
+mark('Reddit','#ff4500','round',`
+........ww.ww.
+.......wwwwww
+.......w
+......ww
+ww..wwwwww..ww
+wwwwwwwwwwwwww
+.wwwwwwwwwwww
+.ww##wwww##ww
+.ww##wwww##ww
+.wwwwwwwwwwww
+..www####www
+...wwwwwwww
+`,'snoo subreddit')
+mark('Snapchat','#101010','',`
+.....######
+....#wwwwww#
+...#wwwwwwww#
+...#wwwwwwww#
+...#wwwwwwww#
+.###wwwwwwww###
+#wwwwwwwwwwwwww#
+.###wwwwwwww###
+...#wwwwwwww#
+..#wwwwwwwwww#
+##wwwwwwwwwwww##
+#wwwwwwwwwwwwww#
+.###wwwwwwww###
+....###ww###
+.......##
+`,'snap ghost',{ })
+mark('Pinterest','#cf1632','round',`
+....wwwww
+..wwwwwwwww
+.wwww...wwww
+.www.....www
+.ww..ww..www
+.ww.www..www
+.ww.www..www
+..w.www..ww
+....wwwwww
+...www.ww
+...ww
+..www
+..ww
+..ww
+`,'pin board')
+section='Blogs & newsletters'
+mark('Substack','#ff6719','',`
+##############
+##############
+.
+##############
+##############
+.
+##############
+##############
+##############
+##############
+######..######
+####......####
+##..........##
+`,'newsletter notes subscribe')
+mark('Medium','#101010','',`
+..####....##..#
+.######..####.#
+########.####.#
+########.####.#
+########.####.#
+########.####.#
+.######..####.#
+..####....##..#
+`,'blog publishing')
+mark('WordPress','#21759b','round',`
+.....wwwwww
+...ww......ww
+..w.........ww
+.w..........www
+.w.wwww.www..ww
+w...ww...w....ww
+w...ww..ww...w.w
+w....ww.ww...w.w
+w....ww.ww..w..w
+w....wwwwww.w..w
+w.....ww..www..w
+.w....ww..ww..w
+.w....ww..ww..w
+..w..........w
+...ww......ww
+.....wwwwww
+`,'word press wp blog')
+mark('Tumblr','#34465d','tile',`
+...ww
+...ww
+..www
+.wwwwwww
+wwwwwwww
+..www
+..www
+..www
+..www
+..www..w
+..wwwwww
+...wwwww
+`,'blog reblog')
+mark('Patreon','#101010','',`
+....#######
+..###########
+.#############
+##############
+##############
+##############
+#############
+###########
+#########
+#######
+######
+#####
+####
+.##
+`,'creator membership patrons')
+section='Video & streaming'
+mark('YouTube','#ff0033','wide',`
+w
+www
+wwww
+wwwwww
+wwwwww
+wwww
+www
+w
+`,'yt video play you tube')
+mark('Twitch','#9146ff','',`
+..#############
+.##############
+###wwwwwwwwww##
+###wwwwwwwwww##
+###ww##ww##ww##
+###ww##ww##ww##
+###ww##ww##ww##
+###ww##ww##ww##
+###wwwwwwwwww##
+###wwwwwwwww##
+###wwwwwwww##
+######www###
+#####ww####
+...####
+...###
+...##
+`,'live gaming stream')
+mark('Spotify','#1ed760','round',`
+..vvvvvv
+vvvvvvvvvvv
+vvv.....vvvv
+..........vvv
+.vvvvvvvv
+.vvvvvvvvvv
+........vvvv
+..vvvvv
+..vvvvvvvv
+.........vv
+`,'music podcast',{v:'#101010'},'v')
+mark('SoundCloud','#ff5500','',`
+.........###
+........#####
+......#.######
+....#.########
+..#.#.#########
+#.#.#.##########
+#.#.#.##########
+#.#.#.##########
+..#.#.#########
+`,'sound cloud music audio')
+mark('Vimeo','#19b7ea','',`
+...##.....#####
+.#####...#######
+######..##..####
+..####......####
+..####.....####
+...####....###
+...####...###
+...####..###
+....#######
+....######
+.....####
+......##
+`,'video movies')
+section='Design & development'
+mark('GitHub','#101010','',`
+.....######
+...##########
+..############
+.##ww######ww##
+###www####www###
+###wwwwwwwwww###
+##wwwwwwwwwwww##
+##wwwwwwwwwwww##
+###wwwwwwwwww###
+####wwwwwwww####
+######wwww######
+#ww##wwwwww#####
+.#wwwwwwwww####
+..###wwwwww###
+...##wwwwww##
+.....wwwwww
+`,'git hub octocat code repository')
+mark('GitLab','#ea4925','',`
+..#..........#
+..#..........#
+.###........###
+.###........###
+.###........###
+.##############
+oaaa########aaao
+ooaaa######aaaoo
+oooaaa####aaaooo
+.ooaaa####aaaoo
+...oaaa##aaao
+....oaahhaao
+......ahha
+.......hh
+`,'git lab code',{a:'#fc6d26',o:'#fca326',h:'#fc6d26'})
+mark('Behance','#1769ff','wide',`
+wwww......www
+ww.www
+ww..ww...wwww
+wwwww...ww..ww
+ww..ww..wwwwww
+ww..ww..ww
+wwwww....wwwww
+`,'adobe design portfolio')
+mark('Dribbble','#101010','',`
+.....######
+...##p#pppp##
+..#ppp#pppp#p#
+.#ppppp#pp#ppp#
+.#ppppp###pppp#
+#pppp###ppppppp#
+#####ppp#pppppp#
+#pppppppp#######
+#pppppp##p#pppp#
+#pppp##ppp#pppp#
+#ppp#pppppp#ppp#
+.#p#ppppppp#pp#
+.##ppppppppp#p#
+..#ppppppppp##
+...##pppppp##
+.....######
+`,'dribble design basketball',{p:'#ee659c'},'p')
+mark('Figma','#f24e1e','',`
+.####aaaa.
+#####aaaaa
+#####aaaaa
+#####aaaaa
+.####aaaa
+.pppp.bbb
+pppppbbbbb
+pppppbbbbb
+pppppbbbbb
+.pppp.bbb
+.gggg
+ggggg
+ggggg
+ggggg
+.ggg
+`,'design prototype',{a:'#ff8975',p:'#a259ff',b:'#00b7fc',g:'#0acf83'})
+mark('CodePen','#101010','',`
+.......##
+.....######
+....##.##.##
+..##...##...##
+##....####....##
+###..##..##..###
+#.####....####.#
+#..##......##..#
+#.####....####.#
+###..##..##..###
+##....####....##
+..##...##...##
+....##.##.##
+.....######
+.......##
+`,'code pen frontend')
+mark('Flickr','#101010','',`
+..bbb......ppp
+.bbbbb....ppppp
+bbbbbbb..ppppppp
+bbbbbbb..ppppppp
+bbbbbbb..ppppppp
+.bbbbb....ppppp
+..bbb......ppp
+`,'photo sharing',{b:'#0063dc',p:'#ff0084'})
+mark('OpenSea','#2081e2','round',`
+......w
+......ww
+....w.www
+...ww.www
+..www.wwww
+.wwww.wwwww
+wwwww.wwwww
+......w
+wwwwwwwwwwww
+.wwwwwwwwww
+..wwwwwwww
+`,'open sea nft marketplace sailboat')
+section='Chat & mentions'
+mark('Discord','#5865f2','',`
+...###....###
+..############
+..############
+.##############
+.##############
+####ww####ww####
+###wwww##wwww###
+###wwww##wwww###
+####ww####ww####
+################
+.###.######.###
+..###......###
+`,'chat community gaming')
+mark('Telegram','#229ed9','round',`
+..........ww
+........wwww
+.....wwwwww
+...wwwww.ww
+wwwwww..www
+.wwww..www
+...w.wwwww
+....wwwwww
+....ww.ww
+....w...w
+`,'message paper plane')
+mark('WhatsApp','#19bf60','',`
+.....######
+...##########
+..############
+.##############
+.###ww#########
+####www#########
+####www#########
+####ww##########
+#####ww###ww####
+######wwwwwww###
+#######wwwww####
+.##############
+.#############
+.###########
+###..#####
+`,'whats app message phone')
+mark('At sign','#101010','',`
+.....######
+...##########
+..###......###
+.##..........##
+.##...###.##.##
+##...#######..##
+##..##...###..##
+##..##....##..##
+##..##....##..##
+##..###..###.###
+.##..##########
+.##...###..###
+..###
+...#########
+.....#######
+`,'@ mention handle email username at symbol')
+section='Retro platforms'
+mark('MySpace','#15398a','',`
+...........###
+..........#####
+......##..#####
+.##..####.#####
+####.####..###
+####..##...###
+.##..####.#####
+.##.#####.#####
+###.#####.######
+###.#####.######
+###.#####.######
+`,'my space friends top eight')
+mark('AIM','#101010','',`
+.........###
+........#yyy#
+........#yyy#
+....####.###
+...#yyyy##
+..#y###yyy#...#
+..##.#yyy#y###y#
+....#yyy#.##yy#
+...#yyy#....##
+.###yyy##
+#yyy##yyy#
+.###y#.##y#
+...#y#...#y#
+..#y#.....#y#
+.#yy#......###
+..##
+`,'aol instant messenger running man',{y:'#ffca14'},'y')
+mark('ICQ','#101010','',`
+......###.###
+.....#ggg#ggg#
+..###gggggggg#
+.#ggg#gg#ggg#
+.#gggg#g#g#####
+..##gg###ggggg#
+.###g#yyy#gggg#
+#rrr#yyyyy####
+#rrr#yyyyy#ggg#
+.####yyyyy#ggg#
+.#ggg#yyy#g###
+.#gggg###gggg#
+.#ggg#g#g#ggg#
+..###ggggg###
+.....#ggg#
+......###
+`,'instant messenger flower daisy',{g:'#75ce39',r:'#ff424c',y:'#ffdf29'},'gy')
+mark('MSN Messenger','#146bb8','',`
+....###
+...#ggg#..####
+..#ggggg##bbbb#
+..#ggggg#sbbbb#
+..#ggggg#bbbbb#
+...#ggg#bbbbb#
+....###.#####
+..##ggg#bbbbb#
+.#gggg#sbbbbbb#
+#ggggg#sbbbbbbb#
+#gggg#sbbbbbbbb#
+#gggg#bbbbbbbbb#
+.#####bbbbbbbbb#
+......#########
+`,'windows live messenger chat buddy microsoft',{g:'#82cf3c',b:'#35a8fc',s:'#bdeaff'},'gs')
+section='Web Browsers'
+mark('Netscape Navigator','#03394b','round',`
+.....tttttt
+...tttttttttt
+..tttttttttttt
+.twwwwtttwwwwtt
+.ttwwwwtttwwttt
+tttwwwwwttwwtttt
+tttwwtwwwtwwtttt
+tttwwttwwwwwtttt
+tttwwtttwwwwtttt
+tttwwttttwww####
+ttwwwwttttww####
+.tttttt########
+.tttwww########
+..ww##########
+...##########
+.....######
+`,'netscape navigator classic n mosaic',{t:'#128987'})
+mark('Internet Explorer','#087dcc','',`
+...........aaaaa
+.....######y...a
+...######yy##..a
+..#####yy#####.a
+..####ywwww###y
+.####ywwwww####
+.###ywwwwww####
+###y############
+##y#############
+#y##wwwwwwwwwww
+.y##wwwwwww###y
+.y###wwwww####
+a.############
+a..##########
+a....######
+aaaaa
+`,'microsoft ie explorer classic e',{y:'#ffb931',a:'#ffb931'},'y')
+mark('Firefox','#ff751f','',`
+..........y
+..y......yyyo
+..yy..y..ouuyo
+.yuuuo...oouuyo
+.ouuuuuu..rouyo
+roooouupppprouyr
+roooyppppppproyr
+rooypppbbbbppoyr
+rooypppbbbyypoyr
+roooypppyyyyooyr
+roooyyyyyyooyyrr
+.roooooyyyoyyrr
+.rroooooooyyrrr
+..rrrooooorrpp
+...prrrrrrrpp
+.....pppppp
+`,'mozilla fire fox',{o:'#ff7526',r:'#ed3844',p:'#6126b8',b:'#2673ef',y:'#ffcb36',u:'#ffcb36'},'ou')
+mark('Chrome','#e94235','',`
+.....######
+...##########
+..############
+.ga############
+.gga##wwwwccccc
+ggggawwbbwwyyyyy
+ggggwwbbbbwwyyyy
+ggggwbbbbbbwyyyy
+ggggwbbbbbbwyyyy
+ggggwwbbbbwwyyyy
+gggggwwbbwwyyyyy
+.gggggwwwwyyyyy
+.ggggggggcyyyyy
+..ggggggcyyyyy
+...gggggcyyyy
+.....ggcyy
+`,'google chromium',{y:'#fbbc05',b:'#2684f8',g:'#23a35c',a:'#23a35c',c:'#fbbc05'},'ac')
+mark('Safari','#1184de','round',`
+.......##
+....#..ww..#
+..w....#.....w
+............r
+.w.........rr.w
+..........rrr
+.........rrr
+#w.....rrrr...w#
+#w...wwww.....w#
+....www
+...www
+.w.ww.........w
+...w
+..w..........w
+....#..ww..#
+.......##
+`,'apple compass mac ios',{r:'#ff3631'},'r')
+mark('Opera','#fa123c','',`
+.....######
+...##########
+..####....#rrr
+.####......rrr
+.###.......rrrr
+####........rrr
+####........rrrr
+####........rrrr
+####........rrrr
+####........rrrr
+####........rrr
+.###.......rrrr
+.####......rrr
+..####....#rrr
+...##########
+.....######
+`,'opera browser',{r:'#c50935'})

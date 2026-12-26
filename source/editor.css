@@ -1,0 +1,132 @@
+.edEntry,.edTitle,.edName,.edCanvasMenu,.edFoot,.edBottom,.edColor,.edTitle strong,.edOutput label,.edTransforms,#edRecent{display:flex;align-items:center;gap:10px}
+.edEntry{justify-content:center;margin:-6px 0 19px}
+.edEntry button,#editIcon,#studio button,#studio select,#studio input{min-height:36px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);padding:6px 10px;background:var(--paper);color:var(--ink)}
+#createIcon,#editIcon,#edKeep,#studio button[aria-pressed=true],#myIcons[aria-pressed=true]{background:var(--blue)}
+#editIcon{width:100%;margin:0 0 16px}
+#studio button:hover,.edEntry button:hover,#editIcon:hover,#studio #edKeep:hover{background:var(--gold)}
+#studio button:active{box-shadow:none;transform:translate(1px,1px)}
+#studio button:disabled{opacity:.4}
+.edTitle{justify-content:space-between;padding:14px 0}
+.edTitle strong{font:38px/1 Ink,Georgia}
+.edTitle>span{min-width:100px;text-align:right}
+.edName{padding:10px 12px;background:var(--blue);border-block:2px solid}
+#studio #edName{width:min(40%,400px);height:39px;font-weight:bold}
+#edState{margin-right:auto;font-size:12px}
+#studio #edKeep{background:var(--gold)}
+.workbench{display:grid;grid-template-columns:190px minmax(0,1fr) 272px;gap:20px;padding:18px 0}
+#studio h2{display:block;padding:0 0 6px;border-bottom:4px double;margin-bottom:10px;font:24px/1.1 Ink,Georgia}
+.edTools{display:grid;gap:8px}
+.edTools button{justify-content:start}
+#studio kbd{margin-left:auto;font:12px Menlo,monospace;box-shadow:none;background:none;border:none;padding:0}
+.edTransforms{margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--rule)}
+.edTransforms button{flex:1}
+#edClear{width:100%}
+.edSurface{border:2px solid;box-shadow:3px 3px var(--ink);align-self:start;overflow:hidden}
+.edCanvasMenu,.edFoot{padding:9px 12px;justify-content:space-between;gap:6px}
+.edCanvasMenu{border-bottom:1px solid}
+.edCanvasMenu output{font-size:12px}
+#edGrid{margin-inline:auto}
+.edDesk{overflow:auto;background:#c8c9c4;padding:16px;max-height:min(68vh,602px);overscroll-behavior:contain}
+.night .edDesk{background:#32333b}
+.checker,.edBoard{background-color:white!important;background-image:conic-gradient(#ddd 25%,transparent 0 50%,#ddd 0 75%,transparent 0)!important;background-size:12px 12px!important}
+.edBoard{position:relative;margin:auto;outline:1px solid #111;box-shadow:3px 3px #0003;background-size:6.25% 6.25%!important}
+#studio canvas{display:block;image-rendering:pixelated}
+#edCanvas{width:100%;height:auto;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.edBoard:not(.noGrid):after,.edBoard.keyboard:before{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(to right,#242d3c55 1px,transparent 1px),linear-gradient(#242d3c55 1px,transparent 1px);background-size:6.25% 6.25%}
+.edBoard.keyboard:before{top:var(--cy);left:var(--cx);width:6.25%;height:6.25%;box-shadow:inset 0 0 0 2px #e44233;background:none}
+.edFoot{border-top:1px solid;font-size:12px}
+.edSidebar{min-width:0}
+#edColors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#studio button[data-paint],#studio #edTransparent{box-shadow:none;min-height:0;aspect-ratio:1/1;padding:0}
+#studio button[data-paint][aria-pressed=true],#studio #edTransparent[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#studio .edColor{margin-top:12px}
+#studio #edColor{width:44px;height:36px;padding:2px}
+#studio #edTransparent{width:36px;flex:none}
+#studio #edHex{height:36px;width:100%}
+#edRecent{gap:6px;margin-top:10px;min-height:28px}
+#edRecent button{width:calc((100% - 42px)/8)}
+.edOutput h2{margin-top:14px!important}
+.edPreviews{display:flex;justify-content:space-between;text-align:center;font-size:11px}
+.edPreviews .checker{width:76px;height:76px;border:1px solid;display:grid;place-items:center;margin-bottom:3px}
+.edOutput label{justify-content:space-between}
+#edSize{width:66%}
+.edActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;font-size:13px}
+#edCode,#edList{grid-column:1/-1}
+#edMessage,#edState,.edBottom{font-size:12px}
+#edMessage:not(:empty){padding-top:10px}
+#edManual{width:100%}
+.edBottom{justify-content:space-between;border-top:1px solid;padding-top:12px}
+#edDelete{flex:none}
+.editing #folders{z-index:12}
+.editing.selecting{padding-bottom:12px}
+@media(max-width:980px){
+ .workbench{grid-template-columns:140px minmax(0,1fr) 223px;gap:12px}
+ #studio kbd{display:none}
+ .edPreviews .checker{width:69px;height:69px}
+ #studio button{padding-inline:6px;font-size:12px}
+ .edTransforms{gap:6px}
+ .edCanvasMenu{padding:6px}
+}
+@media(max-width:800px){
+ .workbench{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0}
+ #studio{max-width:590px;margin:auto}
+ .edTitle strong{font-size:26px}
+ .edTitle>span{min-width:0;font-size:11px}
+ .edTitle{padding:10px 0}
+ .edTitle svg{width:20px}
+ .edName{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:7px;gap:7px}
+ #edState{grid-row:2;grid-column:1/-1}
+ #studio #edName{width:100%;font-size:16px}
+ .edTools{grid-template-columns:repeat(7,1fr);gap:5px}
+ #studio .edTools button{padding:0;justify-content:center}
+ .edTools span,#studio .toolbox h2{display:none}
+ .edDesk{padding:9px}
+ .edCanvasMenu{gap:4px}
+ .edFoot{padding:6px}
+ .toolbox{display:contents}
+ .edSurface{grid-row:2}
+ .edSidebar{display:contents}
+ .edPalette{grid-row:3}
+ .edTransforms{grid-row:4;margin:0;padding:0 25% 0 0;border:none}
+ #edClear{grid-row:4;grid-column:1;width:22%;justify-self:end}
+ .edTransforms{grid-column:1}
+ #studio .edPalette h2{display:none}
+ #edColors{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+ .edPalette{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:8px}
+ #edColors{grid-column:1/-1}
+ #studio .edColor,#edRecent{margin:0;gap:5px}
+ #studio .edColor input{padding-inline:4px;font-size:13px}
+ #studio #edColor,#studio #edTransparent{width:30px}
+ #edRecent{flex-wrap:wrap;align-content:center}
+ #edRecent button{width:calc((100% - 15px)/4);max-width:30px}
+ .edOutput{grid-row:5}
+ .edPreviews{justify-content:space-around}
+ .edOutput h2{margin-top:2px!important}
+ .edOutput h2:nth-of-type(2){margin-top:12px!important}
+ #studio #edDuplicate svg,#studio #edKeep svg{display:none}
+ .edEntry{font-size:12px;margin-bottom:12px}
+ .edBottom{flex-wrap:wrap}
+}
+@media(max-width:400px){
+ .edTitle strong{font-size:23px;gap:4px}
+ #studio #edBack svg,.edTitle>span{display:none}
+ .edCanvasMenu svg{width:15px}
+ .edCanvasMenu button{gap:4px}
+ #studio #edGrid svg{display:none}
+ #studio #edHex{font-size:11px}
+}
+#studio #edPan{font-size:12px;min-height:24px;padding:2px 10px;box-shadow:none}
+#tinyPreview{outline:1px solid var(--rule)}
+.edDesk{--board-limit:clamp(320px,calc(100dvh - 350px),564px);max-height:calc(var(--board-limit) + 34px)}
+.edFoot{min-height:38px}
+#edRecent:empty{display:none}
+#studio .edColor{gap:6px}
+#studio .edColor #edHex{flex:1;min-width:0}
+#studio .edColor #edColor{flex:none}
+.night #studio .edName #edKeep{color:var(--ink)}
+@media(max-width:800px){
+ .edDesk{--board-limit:570px;max-height:min(590px,68dvh)}
+ #studio #edColor{height:36px}
+ .edFoot{min-height:32px}
+ #studio #edName{min-width:0}
+}
