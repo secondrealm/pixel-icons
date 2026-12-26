@@ -3,7 +3,7 @@ const icon=(name,size=16)=>pixelIcon(name,{size})
 const link=(path,id,label)=>'<a href="'+path+'">'+icon(id)+' '+label+'</a>'
 export function header(active){
  const links=[['/','grid','Gallery'],['/editor','pencil','Editor'],['/collections','folder','Collections'],['/docs','terminal','Docs'],['/about','info','About']]
- return '<header class="siteNav" id="top"><a class="siteName" href="/">pixelicons.art</a><nav aria-label="Main">'+links.map(([path,id,name])=>'<a href="'+path+'" data-page="'+path+'"'+(path===active?' aria-current="page"':'')+'>'+icon(id)+name+'</a>').join('')+'</nav><span>Version 3.0</span></header>'
+ return '<header class="siteNav" id="top"><a class="siteName" href="/">pixelicons.art</a><nav aria-label="Main">'+links.map(([path,id,name])=>'<a href="'+path+'" data-page="'+path+'"'+(path===active?' aria-current="page"':'')+'>'+icon(id)+name+'</a>').join('')+'</nav><span>Version 3.1</span></header>'
 }
 export const resources='<div class="resourceLinks">'+link('/pixel-icons.html','download','Offline gallery')+link('/pixel-icons-assets.zip','zip','All assets')+link('/pixel-icons.mjs','terminal','JavaScript')+'</div>'
 const sample=['pc','ghost','card-q-hearts','coffee','globe','rocket'].map(id=>'<a aria-label="Open '+id+'" href="/icon/'+id+'">'+icon(id,48)+'</a>').join('')
@@ -49,7 +49,7 @@ export function page(path,title){
 
 export const siteFooter=`<footer class="siteFooter">
   <div class="footerBar">
-    <strong>Pixel Icons · 3.0</strong>
+    <strong>Pixel Icons · 3.1</strong>
     <a href="#top">Back to top ↑</a>
   </div>
   <div class="footerDetails">

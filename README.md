@@ -1,10 +1,10 @@
-# Pixel Icons 3.0
+# Pixel Icons 3.1
 
 **1,100 little icons for the World Wide Web.** Browse the collection, draw your own on a 16 × 16 grid and export exactly what you need. Everything runs in your browser, even offline.
 
-[**Browse the gallery**](https://pixelicons.art/) · [Open the editor](https://pixelicons.art/editor) · [Use in code](https://pixelicons.art/docs) · [GitHub release](https://github.com/secondrealm/pixel-icons/releases/tag/v3.0.0)
+[**Browse the gallery**](https://pixelicons.art/) · [Open the editor](https://pixelicons.art/editor) · [Use in code](https://pixelicons.art/docs) · [GitHub release](https://github.com/secondrealm/pixel-icons/releases/tag/v3.1.0)
 
-[![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase-5a304411.png)](https://pixelicons.art/)
+[![Pixel Icons 3.1, a selection of color and monochrome icons](previews/showcase-8c53ab61.png)](https://pixelicons.art/)
 
 [Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Licensing](LICENSE.md)
 
@@ -13,10 +13,10 @@
 [Download the current offline gallery and editor](https://pixelicons.art/pixel-icons.html) and open the HTML file in your browser. No installation, account or build step is required.
 
 - **Designers** can [download all 1,100 icons](https://pixelicons.art/pixel-icons-assets.zip), including all 52 playing cards and two Jokers. The ZIP includes color and mono SVGs and PNGs at 16, 32 and 64 pixels.
-- **Developers** can [download the JavaScript module](https://pixelicons.art/pixel-icons.mjs) or [get the complete v3.0.0 project](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-v3.0.0.zip).
+- **Developers** can [download the JavaScript module](https://pixelicons.art/pixel-icons.mjs) or [get the complete v3.1.0 project](https://github.com/secondrealm/pixel-icons/releases/download/v3.1.0/pixel-icons-v3.1.0.zip).
 - **Attribution** · Artwork by Eric Rhodes (Second Realm) under CC BY 4.0. Credit the artist and indicate changes. Code is available under MIT. [License details](LICENSE.md)
 
-The [v3.0.0 release](https://github.com/secondrealm/pixel-icons/releases/tag/v3.0.0) preserves the original gallery and checksums. The current gallery and offline download replace Hyperlink and Pixel Heart with the two Jokers. Use `link` and `heart` in new projects.
+All 1,100 icons are listed in `icons.json` and `pixelNames`. See the [upgrade notes](RELEASE-NOTES.md) for changes since 3.0.
 
 | I want to… | Start with |
 | --- | --- |
@@ -28,7 +28,7 @@ The [v3.0.0 release](https://github.com/secondrealm/pixel-icons/releases/tag/v3.
 
 ## Gallery
 
-![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery-a2302ba9.png)
+![Pixel Icons gallery with search, filters, view controls and navigation icons](previews/gallery-4f4b8aeb.png)
 
 Browse 17 categories and 81 subcategories. Choosing a category unlocks its subcategories. Related filters reuse one entry per icon. For example, Ghost is filed under Halloween and also appears in Fantasy.
 
@@ -44,7 +44,7 @@ Press / to search, use the arrow keys to browse, Enter to inspect and Escape to 
 
 ## Pixel Editor
 
-![The PC icon open in the editor with tools, palette and live previews](previews/editor-6a06f6d2.png)
+![The PC icon open in the editor with tools, palette and live previews](previews/editor-4d537e95.png)
 
 Choose **Create an icon** or **Edit this icon**. The editor starts with a transparent 16×16 canvas or a copy of the original color artwork. The first edit creates a personal design in My Icons. Changes are saved in this browser as you go. Save returns to My Icons, and Duplicate starts another copy. Personal designs and collections stay on this device and origin. Export before clearing browser storage or changing devices.
 

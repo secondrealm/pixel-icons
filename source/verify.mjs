@@ -58,6 +58,7 @@ for(const style of ['color','mono']){
 const categories = new Set(items.map(i=>i.category))
 assert.equal(categories.size,17)
 assert.deepEqual(pixelNames,allTiles)
+for(const id of ['hyperlink','pixel-heart'])assert.throws(()=>pixelIcon(id),RangeError)
 assert.throws(()=>pixelIcon('dice'))
 assert.throws(()=>pixelIcon('__proto__'))
 assert.throws(()=>pixelIcon('search',{size:0}))
