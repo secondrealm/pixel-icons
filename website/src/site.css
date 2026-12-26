@@ -1,3 +1,4 @@
+h1,.family h2,.edTitle strong,#studio h2{font-family:Georgia,serif;font-weight:bold;letter-spacing:-.04em} .brand h1{text-align:center}
 .siteNav,.siteNav nav,.siteNav a,.infoTitle,.resourceLinks,.resourceLinks a{display:flex;align-items:center}
 .siteNav nav{gap:18px}
 .siteNav a{gap:6px;min-height:30px;text-decoration:none}
@@ -60,3 +61,16 @@ h1,.family h2,.edTitle strong,#studio h2{font-family:Georgia,"Times New Roman",s
 [data-view=list] .personalTile>button[data-id]{grid-column:1}
 [data-view=list] .myView:not(.selecting) .tiles .personalTile button.designAction{width:44px;height:100%}
 @media(pointer:coarse){.myView:not(.selecting) .tiles .personalTile button.designAction{min-height:44px}}
+
+.siteFooter{display:block;text-transform:none;letter-spacing:normal;font-size:13px;line-height:1.6;padding:0;border-bottom:0}
+.footerBar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.footerBar{border-bottom:1px solid;padding:9px 0;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.footerDetails{display:flex;align-items:baseline;justify-content:space-between;gap:0 16px;padding:16px 0 22px;line-height:1.9}
+.footerArtist svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+.siteFooter a{text-underline-offset:3px}
+.siteFooter a:hover,.siteFooter a:focus-visible{background:var(--gold)}
+@media(max-width:820px){
+ .footerBar{font-size:11px}
+ .footerDetails{flex-direction:column;align-items:center;text-align:center;font-size:12px;text-wrap:balance}
+}
+@media(max-width:380px){.footerArtist svg{display:none}}

@@ -5,12 +5,11 @@ import {deck,suits,ranks,legacyIds} from './cards.mjs'
 import fs from 'node:fs'
 import {pixelIcon, pixelNames, pixelVariants} from '../pixel-icons.mjs'
 import {normalizeSearch,matchesSearch} from './aliases.mjs'
-const read=p=>fs.readFileSync(p,'utf8')
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const items=JSON.parse(read('icons.json'))
 const groups=[...new Set(items.map(i=>i.category))]
 const count=items.length+deck.length
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const font=fs.readFileSync('fonts/HelpMenuInk-Black.woff2').toString('base64')
 const icon=(id,size=16)=>pixelIcon(id,{size})
 const mark=icon('pc',96)
 const logo=read('color/svg/pc.svg')
@@ -49,18 +48,13 @@ for(const [label,parent] of sections){
  })
  y+=h
 }
-const sheet=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y+70}" viewBox="0 0 ${W} ${y+70}" font-family="Arial,sans-serif" fill="#111"><rect width="100%" height="100%" fill="#fffdf6"/><path d="M32 22H1936M32 28H1936M32 ${y}H1936M32 ${y+6}H1936" stroke="#111" stroke-width="3"/><g transform="translate(36 46) scale(6)" shape-rendering="crispEdges">${logo.slice(logo.indexOf('>')+1,-6)}</g><text x="158" y="116" font-family="Georgia,serif" font-size="78" font-weight="bold">Pixel Icons</text><text x="1934" y="105" font-size="28" text-anchor="end" font-family="monospace">V3.0  ·  ${count.toLocaleString('en-US')} ICONS  ·  ${groups.length} CATEGORIES  ·  16 × 16</text>${rows}<text x="32" y="${y+46}" font-size="20">Pixel Icons © 2026 Eric Rhodes (Second Realm)   ·   github.com/secondrealm/pixel-icons   ·   https://creativecommons.org/licenses/by/4.0/</text></svg>`
-fs.writeFileSync('specimen.svg',sheet)
+export const sheet=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y+70}" viewBox="0 0 ${W} ${y+70}" font-family="Arial,sans-serif" fill="#111"><rect width="100%" height="100%" fill="#fffdf6"/><path d="M32 22H1936M32 28H1936M32 ${y}H1936M32 ${y+6}H1936" stroke="#111" stroke-width="3"/><g transform="translate(36 46) scale(6)" shape-rendering="crispEdges">${logo.slice(logo.indexOf('>')+1,-6)}</g><text x="158" y="116" font-family="Georgia,serif" font-size="78" font-weight="bold">Pixel Icons</text><text x="1934" y="105" font-size="28" text-anchor="end" font-family="monospace">V3.0  ·  ${count.toLocaleString('en-US')} ICONS  ·  ${groups.length} CATEGORIES  ·  16 × 16</text>${rows}<text x="32" y="${y+46}" font-size="20">Pixel Icons © 2026 Eric Rhodes (Second Realm)   ·   github.com/secondrealm/pixel-icons   ·   https://creativecommons.org/licenses/by/4.0/</text></svg>`
 if(new Set([...pixelNames,...pixelVariants]).size!==count)throw Error('Stale module')
 const mode=`<div class="mode" role="group" aria-label="Appearance"><button data-mode="color" aria-pressed="true">Color</button><button data-mode="mono" aria-pressed="false">Mono</button><button data-mode="invert" title="Invert monochrome" aria-pressed="false">Invert</button></div>`
-const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Icons · 3.0</title>
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(logo)}">
-<style>:root{--heart:url('data:image/svg+xml,${encodeURIComponent(part("heart","color"))}');--box:url('data:image/svg+xml,${encodeURIComponent(part("checkbox","color"))}');--check:url('data:image/svg+xml,${encodeURIComponent(part("checkbox-checked","color"))}')}
-@font-face{font-family:Ink;src:url(data:font/woff2;base64,${font})}${read('source/gallery.css')}${read('source/editor.css')}</style>
-<!-- ${read('LICENSES/MIT.txt')}\n${read('fonts/HelpMenuInk-OFL.txt').replaceAll('--','—')} -->
-</head><body>
-<header><span>16 × 16 pixels</span><span>${groups.length} categories</span><span>Version 3.0</span></header>
-<div id="browse">
+export const galleryCss=`:root{--heart:url('data:image/svg+xml,${encodeURIComponent(part("heart","color"))}');--box:url('data:image/svg+xml,${encodeURIComponent(part("checkbox","color"))}');--check:url('data:image/svg+xml,${encodeURIComponent(part("checkbox-checked","color"))}')}
+${read('source/gallery.css')}${read('source/editor.css')}`
+export const helpers=[normalizeSearch.toString(),matchesSearch.toString(),read('source/archive.js')].join('\n')
+export const galleryMarkup=(bottom)=>`<div id="browse">
 <div class="brand">${mark}<div><h1>Pixel Icons</h1><p>${count.toLocaleString('en-US')} little icons for the World Wide Web.</p></div></div>
 <div class="edEntry"><button id="createIcon">${icon('pencil')} Create an icon</button><button id="myIcons" aria-pressed="false">${icon('folder')} My Icons <span>0</span></button></div>
 <div class="tools"><div class="search">${icon('search',20)}<input type="search" aria-label="Search by name, keyword or emoji" placeholder="Name, keyword or emoji…" autocomplete="off"></div>
@@ -87,8 +81,7 @@ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <div id="shortcuts"><kbd>/</kbd> Search &nbsp; <kbd>← ↑ ↓ →</kbd> Browse &nbsp; <kbd>Enter</kbd> Open or select &nbsp; <kbd>F</kbd> Favorite &nbsp; <kbd>Esc</kbd> Close</div>
 </div>
 ${editorUI(icon,colors)}
-<footer><strong>Pixel Icons · 3.0</strong><a href="#top">Back to top ↑</a></footer>
-<p class="credits"><a href="https://github.com/secondrealm/pixel-icons">Pixel Icons</a> © 2026 Eric Rhodes (Second Realm) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Credit the artist and indicate changes. Code under MIT. Font under SIL OFL 1.1. Brand marks are unofficial and belong to their owners. <a href="https://github.com/secondrealm/pixel-icons/blob/main/LICENSE.md">Licensing</a></p>
+${bottom}
 <dialog aria-labelledby="title"><div class="bar"><span id="title"></span><button id="dismiss" aria-label="Close">${icon('close')}</button></div>
 <div class="panel">
 <div id="detail">
@@ -131,12 +124,4 @@ ${editorUI(icon,colors)}
 </div></dialog>
 <script type="application/json" id="deckData">${JSON.stringify({legacyIds,cards:deck.map(c=>({...c,added:added.get(c.id),color:pixelIcon(c.id),mono:pixelIcon(c.id,{mono:true})}))})}</script>
 <script type="application/json" id="records">${JSON.stringify(meta)}</script>
-<script type="application/octet-stream" id="moduleData">${Buffer.from(read('pixel-icons.mjs')).toString('base64')}</script>
-<script type="application/octet-stream" id="sheetData">${Buffer.from(sheet).toString('base64')}</script>
-<script type="text/plain" id="unicode-license">${read('LICENSES/Unicode.txt')}</script>
-<script>${normalizeSearch.toString()}
-${matchesSearch.toString()}
-${read('source/archive.js')}
-${read('source/gallery-client.js')}
-${read('source/editor.js')}</script></body></html>`
-fs.writeFileSync('index.html',html)
+`

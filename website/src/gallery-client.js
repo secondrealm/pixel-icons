@@ -1,3 +1,11 @@
+const offline=document.documentElement.hasAttribute('data-offline')
+function currentPath(){
+ if(!offline)return location.pathname
+ return location.hash.startsWith('#/')?location.hash.slice(1):'/'
+}
+const routeURL=path=>offline?'#'+path:path
+const replaceRoute=(state,title,path)=>history.replaceState(state,title,routeURL(path))
+const pushRoute=(state,title,path)=>history.pushState(state,title,routeURL(path))
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
 const records=JSON.parse($('#records').textContent)
@@ -68,7 +76,7 @@ function arrange(){
 }
 function filter(){
  document.body.classList.toggle('myView',onlyMine)
- if(!onlyMine&&studio.dataset.ready&&location.pathname==='/my-icons')history.replaceState(null,'','/')
+ if(!onlyMine&&studio.dataset.ready&&currentPath()==='/my-icons')replaceRoute(null,'','/')
  for(const select of [category,subcategory]){
   select.nextElementSibling.textContent=select.selectedOptions[0].textContent
  }
@@ -259,9 +267,9 @@ $('#dismiss').onclick=()=>dialog.close()
 dialog.onclose=()=>{
  if(dialog.open||!studio.hidden)return
  review=false
- if(location.pathname.startsWith('/icon/')){
+ if(currentPath().startsWith('/icon/')){
   if(history.state?.iconEntry)history.back()
-  else history.replaceState(null,'','/')
+  else replaceRoute(null,'','/')
  }
  syncNav()
  if(current.hidden)field.focus()
@@ -290,13 +298,18 @@ function save(name,blob){
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function downloadFile(href){
+ if(offline){
+  const data=$('script[data-file="'+href+'"]').textContent
+  const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+  return save(href.split('/').pop(),new Blob([bytes],{type:'application/octet-stream'}))
+ }
  const a=document.createElement('a')
  a.href=href
  a.download=''
  a.click()
 }
 $('#sheet').onclick=()=>downloadFile('/specimen.svg')
-$('.module').onclick=()=>downloadFile('/pixel-icons.mjs')
+$('button.module:not(#bundle)').onclick=()=>downloadFile('/pixel-icons.mjs')
 function markup(tile=current,prefs=options()){
  return new XMLSerializer().serializeToString(graphic(prefs.n,tile,prefs))
 }
@@ -360,6 +373,7 @@ $('#uri').onclick=()=>copy(uri(markup()))
 $('#credit').onclick=()=>copy(credit+(mode==='invert'?' · Inverted':'')+(options().ink==='#101010'?'':' · Recolored to '+options().ink))
 
 document.addEventListener('keydown',event=>{
+ if(offline&&$('#offlineGallery').hidden)return
  if(!studio.hidden||folders.open||dialog.open||event.altKey||event.metaKey||event.ctrlKey||event.isComposing)return
  const key=event.key,target=event.target
  if(key==='Escape'){
@@ -403,9 +417,15 @@ document.addEventListener('keydown',event=>{
 // Appearance and browsing preferences stay on this device.
 const root=document.documentElement
 let view='grid',night=false
-const settings=[density,sort,size,$('#background'),$('#ink'),$('#paper')]
+const mobileGallery=matchMedia('(max-width: 800px)')
+let chosenDensity=null
+function defaultDensity(){
+ return mobileGallery.matches?'medium':'small'
+}
+const settings=[sort,size,$('#background'),$('#ink'),$('#paper')]
 function persist(){
  const prefs={view,night,mode}
+ if(chosenDensity)Object.assign(prefs,{density:chosenDensity,manualDensity:true})
  for(const control of settings)prefs[control.id]=control.value
  try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
 }
@@ -422,7 +442,12 @@ function appearance(){
  persist()
 }
 for(const b of all('[data-view]'))b.onclick=()=>{view=b.dataset.view;appearance()}
-density.onchange=appearance
+density.onchange=()=>{chosenDensity=density.value;appearance()}
+mobileGallery.addEventListener('change',()=>{
+ if(chosenDensity)return
+ density.value=defaultDensity()
+ root.dataset.density=density.value
+})
 sort.onchange=()=>{arrange();refilter();persist()}
 $('#theme').onclick=()=>{night=!night;appearance()}
 
@@ -431,12 +456,23 @@ let sequence=[]
 const iconPath=b=>'/icon/'+b.dataset.id
 function writeURL(tile,push){
  const hash=iconPath(tile)
- if(location.pathname===hash)return
- if(push)history.pushState({iconEntry:true},'',hash)
- else history.replaceState(history.state,'',hash)
+ if(currentPath()===hash)return
+ if(push)pushRoute({iconEntry:true},'',hash)
+ else replaceRoute(history.state,'',hash)
 }
 function syncNav(){
- const route=location.pathname
+ const route=currentPath()
+ if(offline){
+  const info=route==='/about/license'?'/about':route
+  const reading=info==='/docs'||info==='/about'
+  $('#offlineGallery').hidden=reading
+  for(const section of all('[data-info]'))section.hidden=section.dataset.info!==info
+  if(reading){
+   document.title=(info==='/docs'?'Docs':'About')+' · Pixel Icons'
+   for(const a of all('.siteNav [data-page]'))a.dataset.page===info?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')
+   return
+  }
+ }
  const page=route.startsWith('/editor')?'/editor':route==='/collections'?route:'/'
  for(const a of all('.siteNav [data-page]')){
   if(a.dataset.page===page)a.setAttribute('aria-current','page')
@@ -446,9 +482,9 @@ function syncNav(){
 }
 function readURL(){
  if(/^#(icon|editor)\/[a-z0-9-]+$|^#my-icons$/.test(location.hash)){
-  history.replaceState(null,'','/'+location.hash.slice(1))
+  replaceRoute(null,'','/'+location.hash.slice(1))
  }
- const path=location.pathname
+ const path=currentPath()
  syncNav()
  if(folders.open&&path!=='/collections')folders.close()
  if(path==='/editor'||path.startsWith('/editor/'))return openEditor(path.slice(8)||'blank')
@@ -461,10 +497,27 @@ function readURL(){
  }else{
   if(dialog.open)dialog.close()
   if(path==='/collections'&&!folders.open)openLists()
-  if(path.startsWith('/icon/'))history.replaceState(null,'','/')
+  if(path.startsWith('/icon/'))replaceRoute(null,'','/')
  }
 }
 window.addEventListener('popstate',readURL)
+if(offline){
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a')
+  if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  if(a.dataset.download){event.preventDefault();downloadFile(a.dataset.download);return}
+  const href=a.getAttribute('href')
+  if(href==='#top'){event.preventDefault();scrollTo(0,0);return}
+  if(!href?.startsWith('#/'))return
+  event.preventDefault()
+  const to=href.slice(1)
+  if(to==='/')$('#all').click()
+  pushRoute(null,'',to)
+  readURL()
+  if(to==='/about/license')$('#license').scrollIntoView()
+  else scrollTo(0,0)
+ })
+}
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#icon/')||location.hash.startsWith('#editor/'))readURL()})
 function navigate(tile){
  if(!tile)return
@@ -520,7 +573,7 @@ function renderNavigation(){
   return button
  }))
 }
-$('#copyLink').onclick=()=>copy(location.origin+iconPath(current))
+$('#copyLink').onclick=()=>copy((offline?'https://pixelicons.art':location.origin)+iconPath(current))
 $('#copyPng').onclick=async()=>{
  const status=$('[role=status]')
  try{
@@ -607,13 +660,13 @@ $('#newList').onsubmit=e=>{
  storeLists();drawLists()
 }
 $('#library').onclick=$('#manage').onclick=()=>{
- history.pushState({collection:true},'','/collections')
+ pushRoute({collection:true},'','/collections')
  syncNav();openLists()
 }
 folders.addEventListener('close',()=>{
- if(location.pathname!=='/collections')return
+ if(currentPath()!=='/collections')return
  if(history.state?.collection)history.back()
- else history.replaceState(null,'','/')
+ else replaceRoute(null,'','/')
  syncNav()
 })
 $('#closeFolders').onclick=()=>folders.close()
@@ -625,6 +678,11 @@ const initial=loadLocal(storageKey,{})
 if(['grid','compact-grid','list'].includes(initial.view))view=initial.view
 if(['color','mono','invert'].includes(initial.mode))mode=initial.mode
 night=initial.night===true
+// Earlier versions saved Medium on every visit, even without a selection.
+if(['small','large'].includes(initial.density)||(initial.manualDensity&&initial.density==='medium')){
+ chosenDensity=initial.density
+}
+density.value=chosenDensity||defaultDensity()
 for(const control of settings){
  const value=initial[control.id]
  if(control.type==='color'?/^#[0-9a-f]{6}$/i.test(value):[...control.options].some(o=>o.value===value))control.value=value

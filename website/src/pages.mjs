@@ -1,4 +1,4 @@
-import {pixelIcon} from '../public/pixel-icons.mjs'
+import {pixelIcon} from '../../pixel-icons.mjs'
 const icon=(name,size=16)=>pixelIcon(name,{size})
 const link=(path,id,label)=>'<a href="'+path+'">'+icon(id)+' '+label+'</a>'
 export function header(active){
@@ -46,3 +46,14 @@ export function page(path,title){
  const docs=path==='/docs'
  return '<main class="infoMain"><div class="infoTitle">'+icon(docs?'terminal':'pc',64)+'<h1>'+title+'</h1></div>'+(docs?guide:about)+resources+'</main>'
 }
+
+export const siteFooter=`<footer class="siteFooter">
+  <div class="footerBar">
+    <strong>Pixel Icons · 3.0</strong>
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <div class="footerDetails">
+    <span class="footerArtist"><a href="https://github.com/secondrealm/pixel-icons">${icon('pc')}Pixel Icons</a> · © 2026 <a href="https://www.secondrealm.com/">Eric Rhodes</a> (Second Realm)</span>
+    <span class="footerTerms">Artwork <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code <a href="/LICENSES/MIT.txt">MIT</a> · <a href="/about#license">Licensing</a></span>
+  </div>
+</footer>`

@@ -107,6 +107,7 @@ The module exposes 1,047 primary names in `pixelNames`. The separate `pixelVaria
 ## Website
 
 Run `npm start` with Node.js 22 or later to preview the website at http://127.0.0.1:4185.
-The website uses the v3.0.0 snapshot in `website/public`. Run `npm run build:site`
-to generate the static site in `dist/`. Vercel serves this directory and uses the
+Run `npm run build:site` to generate the static site in `dist/` and the standalone `index.html`.
+The website and download share gallery markup, scripts, styles, and editor controls.
+Re-download the HTML after an update. Saved icons and settings stay in the browser for each location. Vercel serves this directory and uses the
 rewrites in `vercel.json` for direct links. The library build remains separate.

@@ -78,7 +78,7 @@ function registerDesign(d){
  }
 }
 function showMine(){
- if(location.pathname!=='/my-icons')history.replaceState(null,'','/my-icons')
+ if(currentPath()!=='/my-icons')replaceRoute(null,'','/my-icons')
  syncNav()
  onlyMine=true;activeList=null;onlyFavorites=onlyRecent=false
  category.value=field.value=''
@@ -109,7 +109,7 @@ function remember(){
  design=d
  registerDesign(d)
  $('#edDelete').hidden=false
- history.replaceState(history.state,'','/editor/'+d.id)
+ replaceRoute(history.state,'','/editor/'+d.id)
  try{
   localStorage.setItem('pixel-icons.design.'+d.id,JSON.stringify(d))
   $('#edState').textContent='Saved locally'
@@ -122,8 +122,8 @@ function remember(){
 function goEditor(id){
  if(dialog.open)dialog.close()
  const hash=id==='blank'?'/editor':'/editor/'+id
- if(location.pathname.startsWith('/icon/'))history.replaceState({editor:true},'',hash)
- else history.pushState({editor:true},'',hash)
+ if(currentPath().startsWith('/icon/'))replaceRoute({editor:true},'',hash)
+ else pushRoute({editor:true},'',hash)
  openEditor(id)
 }
 async function openEditor(id){
@@ -132,7 +132,7 @@ async function openEditor(id){
  const saved=mine.get(id)
  const original=!saved&&id!=='blank'&&byId.get(id)
  if(!saved&&!original&&id!=='blank'){
-  history.replaceState(null,'','/my-icons');hideEditor();showMine();return
+  replaceRoute(null,'','/my-icons');hideEditor();showMine();return
  }
  design=null
  studio.hidden=false;$('#browse').hidden=true
@@ -158,7 +158,7 @@ async function openEditor(id){
   setTool('pencil');setPaint('#101010');showRecent();setZoom(2);renderBoard()
  }catch{
   hideEditor()
-  history.replaceState(null,'','#top')
+  replaceRoute(null,'','#top')
   alert('Could not open the artwork. Please reload the gallery.')
  }finally{if(ticket===loadNumber)studio.inert=false}
 }
@@ -171,7 +171,7 @@ function hideEditor(){
  arrange();filter();syncSelection()
 }
 function leaveEditor(toMine){
- history.replaceState(null,'',toMine?'/my-icons':'/')
+ replaceRoute(null,'',toMine?'/my-icons':'/')
  hideEditor()
  if(toMine)showMine()
  else{$('#all').click();scrollTo(0,0)}

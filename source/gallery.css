@@ -13,7 +13,7 @@ header,footer,.rail,.bar,.downloads,.codeTitle,.preview,.tools,.brand,.mode,.sea
 header,footer,.bar,.codeTitle,.options label{justify-content:space-between}
 header,footer{border-top:6px double;border-bottom:1px solid;text-transform:uppercase;font-size:12px;padding:8px 0;letter-spacing:.07em}
 .brand{justify-content:center;gap:16px;padding:24px 0 26px}
-h1{font:normal 76px/.97 Ink,Georgia;margin:0;word-spacing:2px}
+h1{font:normal 76px/.97 Georgia;margin:0;word-spacing:2px}
 .brand p{font:bold italic 21px/1.15 Georgia,serif;text-align:center;margin:3px 0 0}
 .tools{position:sticky;top:0;z-index:4;background:var(--blue);border-block:2px solid;padding:10px;gap:10px}
 .search,.tools select,.mode,dialog select,.downloads button,.module{border:1.5px solid var(--ink);box-shadow:2px 2px var(--ink);background:var(--paper);height:40px}
@@ -166,7 +166,7 @@ input[type=color]{width:40px;height:34px;cursor:pointer;padding:1px;border:1px s
 @media(max-width:520px){.mode button{font-size:12px;padding-inline:5px}.options .mode button{font-size:11px;padding-inline:2px}.tools{grid-template-columns:minmax(0,1fr) auto}}
 
 /* Section hierarchy and linked category controls */
-.family h2{display:flex;align-items:center;gap:12px;font:32px/1.1 Ink,Georgia,serif;padding:22px 0 12px;border-bottom:5px double}
+.family h2{display:flex;align-items:center;gap:12px;font:32px/1.1 Georgia,serif;padding:22px 0 12px;border-bottom:5px double}
 .family h2 small,.family h2 span{display:block;font:700 13px Menlo,monospace;margin:0}
 .family h2 small{border:1.5px solid;background:var(--blue);padding:4px}
 .family h2 span{margin-left:auto}

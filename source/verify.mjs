@@ -139,3 +139,15 @@ for(const t of items){
   assert.ok(matchesSearch(record,normalizeSearch(section).split(' ')),t.id+' '+section)
  }
 }
+
+// Prevent an outdated standalone gallery from shipping alongside the site.
+const {files}=await import('../website/render.mjs')
+const standalone=files.get('/pixel-icons.html').toString()
+assert.ok(standalone===html,'Run npm run build:site to refresh index.html')
+assert.ok(html.includes(files.get('/app.js').toString().replaceAll('</script','<\\/script')))
+assert.ok(html.includes(files.get('/site.css').toString()))
+assert.doesNotMatch(html,/<script[^>]+src=|<link[^>]+rel="stylesheet"|href="\//)
+for(const [,path,data] of html.matchAll(/data-file="([^"]+)">([^<]+)<\/script>/g)){
+ assert.ok(Buffer.from(data,'base64').equals(files.get(path)),path)
+}
+console.log('Verified standalone gallery and shared website assets')

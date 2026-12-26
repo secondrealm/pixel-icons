@@ -7,14 +7,14 @@
 #studio button:active{box-shadow:none;transform:translate(1px,1px)}
 #studio button:disabled{opacity:.4}
 .edTitle{justify-content:space-between;padding:14px 0}
-.edTitle strong{font:38px/1 Ink,Georgia}
+.edTitle strong{font:38px/1 Georgia}
 .edTitle>span{min-width:100px;text-align:right}
 .edName{padding:10px 12px;background:var(--blue);border-block:2px solid}
 #studio #edName{width:min(40%,400px);height:39px;font-weight:bold}
 #edState{margin-right:auto;font-size:12px}
 #studio #edKeep{background:var(--gold)}
 .workbench{display:grid;grid-template-columns:190px minmax(0,1fr) 272px;gap:20px;padding:18px 0}
-#studio h2{display:block;padding:0 0 6px;border-bottom:4px double;margin-bottom:10px;font:24px/1.1 Ink,Georgia}
+#studio h2{display:block;padding:0 0 6px;border-bottom:4px double;margin-bottom:10px;font:24px/1.1 Georgia}
 .edTools{display:grid;gap:8px}
 .edTools button{justify-content:start}
 #studio kbd{margin-left:auto;font:12px Menlo,monospace;box-shadow:none;background:none;border:none;padding:0}

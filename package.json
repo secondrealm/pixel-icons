@@ -6,7 +6,7 @@
   "description": "1,100 pixel icons, an offline gallery and a 16×16 editor for the World Wide Web.",
   "type": "module",
   "scripts": {
-    "build": "node source/build.mjs && node source/gallery.mjs",
+    "build": "node source/build.mjs && npm run build:site",
     "test": "node source/verify.mjs",
     "build:site": "node website/build.mjs",
     "start": "node website/server.mjs"
