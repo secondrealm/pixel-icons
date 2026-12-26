@@ -2,7 +2,7 @@
 
 **1,100 little icons for the World Wide Web.** Browse the collection, draw your own on a 16 × 16 grid and export exactly what you need. Everything runs in your browser, even offline.
 
-![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase.png)
+[![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase.png)](https://pixelicons.art/)
 
 [Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Playing cards](cards.json) · [Licensing](LICENSE.md)
 
