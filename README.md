@@ -2,13 +2,21 @@
 
 **1,100 little icons for the World Wide Web.** Browse the collection, draw your own on a 16 × 16 grid and export exactly what you need. Everything runs in your browser, even offline.
 
+[**Browse the gallery**](https://pixelicons.art/) · [Open the editor](https://pixelicons.art/editor) · [Use in code](https://pixelicons.art/docs) · [GitHub release](https://github.com/secondrealm/pixel-icons/releases/tag/v3.0.0)
+
 [![Pixel Icons 3.0, a selection of color and monochrome icons](previews/showcase-5a304411.png)](https://pixelicons.art/)
 
 [Release notes](RELEASE-NOTES.md) · [Full specimen sheet](specimen.svg) · [Icon index](icons.json) · [Playing cards](cards.json) · [Licensing](LICENSE.md)
 
 ## Start here
 
-Download and unzip the project, then open **index.html** in a browser. No installation, account or build step is required.
+[Download the current offline gallery and editor](https://pixelicons.art/pixel-icons.html) and open the HTML file in your browser. No installation, account or build step is required.
+
+- **Designers** can [download all 1,100 icons](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-assets-v3.0.0.zip) in color and mono, including all 52 playing cards. The ZIP includes SVG and PNG files at 16, 32 and 64 pixels.
+- **Developers** can [download the JavaScript module](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons.mjs) or [get the complete v3.0.0 project](https://github.com/secondrealm/pixel-icons/releases/download/v3.0.0/pixel-icons-v3.0.0.zip).
+- **Attribution** · Artwork by Eric Rhodes (Second Realm) under CC BY 4.0. Credit the artist and indicate changes. Code is available under MIT. [License details](LICENSE.md)
+
+The [v3.0.0 release](https://github.com/secondrealm/pixel-icons/releases/tag/v3.0.0) preserves the original gallery and checksums. The live site and current offline download include later design and usability updates.
 
 | I want to… | Start with |
 | --- | --- |
@@ -28,7 +36,7 @@ Browse 17 categories and 81 subcategories. Choosing a category unlocks its subca
 
 Use Grid for names, Compact grid for artwork only, or List for a side-by-side view. Size changes the gallery thumbnails independently of the export size. Category restores the original sections. A–Z and Newest show a single sorted gallery. Newest uses the historical source order within release batches where individual dates are unavailable.
 
-Random picks from the current results. In the picker, use Prev and Next or the left and right arrow keys to step through those results. Related icons can take you outside the filter. Copy link shares the icon by its ID, for example `#icon/github`. A local or private URL requires access to the same gallery. Copy PNG uses the chosen export size and transparent background. If clipboard access is unavailable, use the PNG download.
+Random picks from the current results. In the picker, use Prev and Next or the left and right arrow keys to step through those results. Related icons can take you outside the filter. Copy link shares the icon by its ID, for example [GitHub](https://pixelicons.art/icon/github). A local or private URL requires access to the same gallery. Copy PNG uses the chosen export size and transparent background. If clipboard access is unavailable, use the PNG download.
 
 Open Collections in the picker to save or remove an icon. Use Select → Save to collection for a batch. The main Collections button lets you view, rename or delete a list. Saved collections, favorites, light or dark theme, view, size, sort, appearance, custom ink and preview settings are local to this browser and origin. Download ZIPs to keep copies of your selected artwork.
 
@@ -109,5 +117,4 @@ The module exposes 1,047 primary names in `pixelNames`. The separate `pixelVaria
 Run `npm start` with Node.js 22 or later to preview the website at http://127.0.0.1:4185.
 Run `npm run build:site` to generate the static site in `dist/` and the standalone `index.html`.
 The website and download share gallery markup, scripts, styles, and editor controls.
-Re-download the HTML after an update. Saved icons and settings stay in the browser for each location. Vercel serves this directory and uses the
-rewrites in `vercel.json` for direct links. The library build remains separate.
+Re-download the HTML after an update. Saved icons and settings stay in the browser for each location. Vercel serves `dist/` and uses the rewrites in `vercel.json` for direct links. Run `npm run build` to rebuild both the library and the site.
