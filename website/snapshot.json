@@ -1,0 +1,23 @@
+{
+  "person": {
+    "@type": "Person",
+    "@id": "https://www.secondrealm.com/#eric-rhodes",
+    "name": "Eric Rhodes",
+    "url": "https://www.secondrealm.com/about"
+  },
+  "work": {
+    "@type": "CreativeWork",
+    "@id": "https://www.pixelicons.art/#project",
+    "name": "Pixel Icons",
+    "url": "https://www.pixelicons.art/",
+    "creator": {
+      "@id": "https://www.secondrealm.com/#eric-rhodes"
+    },
+    "description": "A collection of 1,100 original pixel icons for the web with a browser-based 16 × 16 pixel editor.",
+    "keywords": [
+      "Pixel art",
+      "Icon design",
+      "Web design"
+    ]
+  }
+}

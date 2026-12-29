@@ -2,19 +2,33 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:site",
   "outputDirectory": "dist",
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/docs", "destination": "/docs.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/collections", "destination": "/collections.html" },
-    { "source": "/my-icons", "destination": "/my-icons.html" },
-    { "source": "/icon/:id", "destination": "/index.html" },
-    { "source": "/editor", "destination": "/editor.html" },
-    { "source": "/editor/:id", "destination": "/editor.html" }
-  ],
-  "headers": [
-    { "source": "/pixel-icons.html", "headers": [{"key":"Content-Disposition","value":"attachment; filename=pixel-icons.html"}] },
-    { "source": "/pixel-icons.mjs", "headers": [{"key":"Content-Disposition","value":"attachment; filename=pixel-icons.mjs"}] },
-    { "source": "/specimen.svg", "headers": [{"key":"Content-Disposition","value":"attachment; filename=specimen.svg"}] }
+  "functions": {
+    "api/icon.mjs": { "includeFiles": ".generated/icons.json" }
+  },
+  "routes": [
+    {
+      "src": "/.*",
+      "has": [{"type":"header","key":"user-agent","value":".*Claude-Agent.*"}],
+      "status": 403,
+      "headers": {"Cache-Control":"private, no-store"}
+    },
+    {"src":"^/(.+)/$","status":308,"headers":{"Location":"/$1"}},
+    {"src":"^/index\\.html$","status":308,"headers":{"Location":"/"}},
+    {"src":"^/(about|docs|editor|my-icons|collections)\\.html$","status":308,"headers":{"Location":"/$1"}},
+    {"src":"^/(icon|editor)/norm$","status":308,"headers":{"Location":"/$1/pc"}},
+    {"src":"^/(icon|editor)/spade$","status":308,"headers":{"Location":"/$1/suit-spades"}},
+    {"src":"^/(icon|editor)/club$","status":308,"headers":{"Location":"/$1/suit-clubs"}},
+    {"src":"^/(icon|editor)/diamond-suit$","status":308,"headers":{"Location":"/$1/suit-diamonds"}},
+    {"src":"^/(pixel-icons\\.html|pixel-icons\\.mjs|specimen\\.svg)$","headers":{"Content-Disposition":"attachment; filename=\"$1\""},"continue":true},
+    {"src":"^/(docs|about)\\.md$","headers":{"Content-Type":"text/markdown; charset=utf-8","Link":"<https://www.pixelicons.art/$1>; rel=\"canonical\""},"continue":true},
+    {"src":"^/(LICENSE|AGENTS)\\.md$","headers":{"Content-Type":"text/markdown; charset=utf-8"},"continue":true},
+    {"src":"^/releases\\.xml$","headers":{"Content-Type":"application/rss+xml; charset=utf-8"},"continue":true},
+    {"src":"^/(docs|about|collections|my-icons|editor)$","dest":"/$1.html"},
+    {"src":"^/editor/[a-z0-9-]+$","dest":"/editor.html","headers":{"X-Robots-Tag":"noindex"}},
+    {"src":"^/icon/my-[a-z0-9-]+$","dest":"/index.html","headers":{"X-Robots-Tag":"noindex"}},
+    {"src":"^/icon/([a-z0-9-]+)$","dest":"/api/icon?id=$1"},
+    {"src":"^/api/icon(?:\\.mjs)?$","status":404},
+    {"handle":"filesystem"},
+    {"src":"/.*","dest":"/404.html","status":404}
   ]
 }

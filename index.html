@@ -1315,7 +1315,7 @@ function syncNav(){
   if(a.dataset.page===page)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
- document.title=page==='/editor'?'Pixel Editor · Pixel Icons':page==='/collections'?'Collections · Pixel Icons':route==='/my-icons'?'My Icons · Pixel Icons':'Pixel Icons · 1,100 icons and a 16×16 editor'
+ document.title=page==='/editor'?'Pixel Editor · Pixel Icons':page==='/collections'?'Collections · Pixel Icons':route==='/my-icons'?'My Icons · Pixel Icons':`Pixel Icons · ${records.length.toLocaleString('en-US')} icons and a 16×16 editor`
 }
 function readURL(){
  if(/^#(icon|editor)\/[a-z0-9-]+$|^#my-icons$/.test(location.hash)){

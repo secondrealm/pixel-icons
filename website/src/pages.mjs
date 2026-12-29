@@ -1,5 +1,5 @@
 import {agentPrompt} from '../../source/gallery.mjs'
-import {pixelIcon} from '../../pixel-icons.mjs'
+import {pixelIcon,pixelNames} from '../../pixel-icons.mjs'
 const icon=(name,size=16)=>pixelIcon(name,{size})
 const link=(path,id,label)=>'<a href="'+path+'">'+icon(id)+' '+label+'</a>'
 export function header(active){
@@ -44,16 +44,16 @@ const guide=`
 <pre>pixelIcon('home', { mono: true })
 pixelIcon('home', { invert: true })
 pixelIcon('home', { color: '#175483' })</pre>
-<p>Mono uses one ink on a transparent background. Invert uses white ink. Import <code>pixelNames</code> to list all 1,100 designs.</p>
+<p>Mono uses one ink on a transparent background. Invert uses white ink. Import <code>pixelNames</code> to list all ${pixelNames.length.toLocaleString('en-US')} designs.</p>
 <h2>Draw your own</h2>
 <p>Start with a <a href="/editor">blank 16 × 16 canvas</a> or choose <strong>Edit this icon</strong> from the gallery. Your first change creates a copy under <a href="/my-icons">My Icons</a>. Use the checkerboard swatch for transparency and the eyedropper to sample a color.</p>
 <p>Use <kbd>P</kbd> for pencil, <kbd>E</kbd> for eraser, <kbd>F</kbd> for fill and <kbd>I</kbd> for eyedropper. Press <kbd>L</kbd>, <kbd>R</kbd> or <kbd>C</kbd> for a line, rectangle or circle. Undo with Command or Control + Z. Hold Shift to redo.</p>
 <h2>Save a collection</h2>
 <p>Choose <strong>Select</strong> in the gallery, pick your icons and choose <strong>Save to collection</strong>. Open <a href="/collections">Collections</a> to manage them. My Icons, collections and favorites are saved in this browser on this site. Download a ZIP before clearing site data or switching devices.</p>
 <h2>Downloads</h2>
-<p>The offline gallery includes the editor. The assets ZIP contains all 1,100 designs as SVGs and PNGs in color and monochrome. See <a href="/about#license">licensing and attribution</a>.</p>`
+<p>The offline gallery includes the editor. The assets ZIP contains all ${pixelNames.length.toLocaleString('en-US')} designs as SVGs and PNGs in color and monochrome. See <a href="/about#license">licensing and attribution</a>.</p>`
 const about=`
-<p>Pixel Icons is a collection of 1,100 little icons for the World Wide Web, drawn on a 16 × 16 grid by <a href="https://www.secondrealm.com/">Eric Rhodes</a> (Second Realm).</p>
+<p>Pixel Icons is a collection of ${pixelNames.length.toLocaleString('en-US')} little icons for the World Wide Web, drawn on a 16 × 16 grid by <a href="https://www.secondrealm.com/">Eric Rhodes</a> (Second Realm).</p>
 <p>It started with a handful of icons for <a href="https://thehelpmenu.com/">The Help Menu</a>. A typewriter for Today. A yellow sticky note for Notes. A tiny television for TV. Then came all six faces of a die, every card in a deck and a whole lot more.</p>
 <div class="example">${['typewriter','note','tv','dice-6','card-a-spades','pc'].map(id=>'<a href="/icon/'+id+'" aria-label="Open '+id+'">'+icon(id,48)+'</a>').join('')}</div>
 <p>Browse the <a href="/">gallery</a>, open the <a href="/editor">pixel editor</a> or <a href="/docs">use the icons in code</a>. No account is required.</p>

@@ -122,3 +122,11 @@ Run `npm start` with Node.js 22 or later to preview the website at http://127.0.
 Run `npm run build:site` to generate the static site in `dist/` and the standalone `index.html`.
 The website and download share gallery markup, scripts, styles, and editor controls.
 Re-download the HTML after an update. Saved icons and settings stay in the browser for each location. Vercel serves `dist/` and uses the rewrites in `vercel.json` for direct links. Run `npm run build` to rebuild both the library and the site.
+
+### Discovery and attribution
+
+Local builds use `website/snapshot.json` offline. Run `npm run refresh` to refresh it from the public Second Realm identity and project records, then rebuild and restart the preview. To test a local pair of `identity.jsonld` and `projects.jsonld` files, run `SECONDREALM_DIR=/path/to/files npm run build:site` in a scratch checkout. A successful refresh replaces the snapshot. A failed refresh stops the build and keeps the previous file.
+
+Vercel builds refresh before rendering. Changes on Second Realm appear on the next successful Pixel Icons rebuild. Editing Second Realm alone does not trigger a build. Set `PIXEL_OFFLINE=1` to skip the hosted fetch. Visitors never fetch the records. The generated `.generated/icons.json` supplies the shared gallery body and page heads to `api/icon.mjs`. Run `npm run test:discovery` after building. The local preview keeps its noindex response header.
+
+Docs and About generate Markdown from the same HTML. Keep the public field guide separate from repository instructions. When publishing a GitHub release, add its tag and actual publication time to the releases list in `website/discovery.mjs`.

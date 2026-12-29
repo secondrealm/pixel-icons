@@ -9,9 +9,12 @@
     "build": "node source/build.mjs && npm run build:site",
     "test": "node source/verify.mjs",
     "build:site": "node website/build.mjs",
-    "start": "node website/server.mjs"
+    "start": "node website/server.mjs",
+    "refresh": "node website/sync.mjs",
+    "test:discovery": "node website/verify-discovery.mjs"
   },
   "devDependencies": {
-    "sharp": "0.34.5"
+    "sharp": "0.34.5",
+    "turndown": "^7.2.5"
   }
 }
